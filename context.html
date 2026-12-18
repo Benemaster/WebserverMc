@@ -1,0 +1,2718 @@
+<!doctype html>
+<html lang="de" data-astro-cid-hkbrpulz>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CraftAttack 14 · Die offizielle Seite</title>
+    <meta
+      name="description"
+      content="CraftAttack 14: alle Teilnehmer, Events, Live-Stats und die Maps der vergangenen Staffeln zum Download."
+    />
+    <link rel="canonical" href="https://craftattack.one/" />
+    <meta name="theme-color" content="#2d1c36" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link
+      rel="preload"
+      href="/_astro/monocraft-bold.CrRE0Ei0.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/_astro/bricolage-grotesque-latin-wght-normal.DLoelf7F.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CraftAttack" />
+    <meta property="og:title" content="CraftAttack 14 · Die offizielle Seite" />
+    <meta
+      property="og:description"
+      content="CraftAttack 14: alle Teilnehmer, Events, Live-Stats und die Maps der vergangenen Staffeln zum Download."
+    />
+    <meta property="og:url" content="https://craftattack.one/" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:image" content="https://craftattack.one/img/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      @font-face {
+        font-family: "Monocraft";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 400 700;
+        size-adjust: 80%;
+        src: url(/_astro/monocraft-bold.CrRE0Ei0.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: "Bricolage Grotesque Variable";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 200 800;
+        src: url(/_astro/bricolage-grotesque-latin-wght-normal.DLoelf7F.woff2)
+          format("woff2-variations");
+      }
+    </style>
+    <style>
+      :root {
+        --ink: #16120f;
+        --paper: #fff6e0;
+        --white: #fff;
+        --grass: #6fdc5a;
+        --diamond: #4be3d6;
+        --gold: #ffd23f;
+        --redstone: #ff6452;
+        --amethyst: #c88ae6;
+        --pink: #f0b6e4;
+        --lava: #ff9a2e;
+        --ender: #2d1c36;
+        --ender-2: #4f1a6d;
+        --sky: #8ccdff;
+        --dirt: #8a5a3b;
+        --twitch: #9146ff;
+        --px: 4px;
+        --outline:
+          0 calc(var(--px) * -1) 0 0 var(--ink), 0 var(--px) 0 0 var(--ink),
+          calc(var(--px) * -1) 0 0 0 var(--ink), var(--px) 0 0 0 var(--ink);
+        --drop:
+          var(--px) calc(var(--px) * 2) 0 0 var(--ink),
+          calc(var(--px) * 2) var(--px) 0 0 var(--ink),
+          calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--ink);
+        --font-display: "Monocraft", ui-monospace, "Courier New", monospace;
+        --font-body:
+          "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui,
+          -apple-system, "Segoe UI", Roboto, sans-serif;
+        --wrap: 1180px;
+        --gutter: clamp(16px, 4vw, 40px);
+        --space-block: clamp(48px, 8vw, 104px);
+        color-scheme: light;
+      }
+      *,
+      :before,
+      :after {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        flex-direction: column;
+        min-height: 100dvh;
+        margin: 0;
+        font-size: 1.0625rem;
+        line-height: 1.55;
+        display: flex;
+      }
+      main {
+        flex: 1;
+      }
+      img,
+      svg {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+        text-decoration-thickness: 2px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        text-wrap: balance;
+        margin: 0;
+        font-weight: 700;
+        line-height: 1;
+      }
+      p {
+        text-wrap: pretty;
+        margin: 0;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      [data-tone="ink"] :focus-visible,
+      [data-tone="ender"] :focus-visible,
+      [data-tone="ender-2"] :focus-visible {
+        outline-color: var(--gold);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .sr-only {
+        clip-path: inset(50%);
+        white-space: nowrap;
+        width: 1px;
+        height: 1px;
+        position: absolute;
+        overflow: hidden;
+      }
+      [data-tone="paper"] {
+        --bg: var(--paper);
+        --fg: var(--ink);
+      }
+      [data-tone="white"] {
+        --bg: var(--white);
+        --fg: var(--ink);
+      }
+      [data-tone="ink"] {
+        --bg: var(--ink);
+        --fg: var(--paper);
+      }
+      [data-tone="ender"] {
+        --bg: var(--ender);
+        --fg: var(--paper);
+      }
+      [data-tone="ender-2"] {
+        --bg: var(--ender-2);
+        --fg: var(--paper);
+      }
+      [data-tone="lava"] {
+        --bg: var(--lava);
+        --fg: var(--ink);
+      }
+      [data-tone="grass"] {
+        --bg: var(--grass);
+        --fg: var(--ink);
+      }
+      [data-tone="diamond"] {
+        --bg: var(--diamond);
+        --fg: var(--ink);
+      }
+      [data-tone="gold"] {
+        --bg: var(--gold);
+        --fg: var(--ink);
+      }
+      [data-tone="redstone"] {
+        --bg: var(--redstone);
+        --fg: var(--ink);
+      }
+      [data-tone="amethyst"] {
+        --bg: var(--amethyst);
+        --fg: var(--ink);
+      }
+      [data-tone="pink"] {
+        --bg: var(--pink);
+        --fg: var(--ink);
+      }
+      [data-tone="sky"] {
+        --bg: var(--sky);
+        --fg: var(--ink);
+      }
+      [data-tone="twitch"] {
+        --bg: var(--twitch);
+        --fg: var(--white);
+      }
+      .wrap {
+        width: 100%;
+        max-width: calc(var(--wrap) + var(--gutter) * 2);
+        padding-inline: var(--gutter);
+        margin-inline: auto;
+      }
+      .wrap--narrow {
+        max-width: calc(760px + var(--gutter) * 2);
+      }
+      .block {
+        background: var(--bg, var(--paper));
+        color: var(--fg, var(--ink));
+        padding-block: var(--space-block);
+      }
+      .block--tight {
+        padding-block: calc(var(--space-block) / 2);
+      }
+      .page-head {
+        padding-block: clamp(40px, 7vw, 88px) clamp(32px, 5vw, 64px);
+      }
+      .page-head p {
+        max-width: 56ch;
+        margin-top: 16px;
+        font-size: 1.1875rem;
+      }
+      .stack > * + * {
+        margin-top: var(--stack, 16px);
+      }
+      .cluster {
+        gap: var(--gap, 12px);
+        flex-wrap: wrap;
+        align-items: center;
+        display: flex;
+      }
+      .grid {
+        gap: var(--gap, 24px);
+        grid-template-columns: repeat(
+          auto-fill,
+          minmax(var(--min, 260px), 1fr)
+        );
+        display: grid;
+      }
+      .section-head {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: end;
+        gap: 16px 24px;
+        margin-bottom: clamp(24px, 4vw, 40px);
+        display: flex;
+      }
+      .h-hero {
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        font-size: clamp(3.25rem, 13vw, 9rem);
+        line-height: 0.86;
+      }
+      .h-1 {
+        text-transform: uppercase;
+        font-size: clamp(2.5rem, 8vw, 5rem);
+      }
+      .h-2 {
+        text-transform: uppercase;
+        font-size: clamp(2rem, 5vw, 3.25rem);
+      }
+      .h-3 {
+        font-size: clamp(1.375rem, 3vw, 1.75rem);
+      }
+      .eyebrow {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      .lead {
+        max-width: 52ch;
+        font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+      }
+      .muted {
+        opacity: 0.72;
+      }
+      .num {
+        font-family: var(--font-display);
+        font-variant-numeric: tabular-nums;
+      }
+      .box {
+        background: var(--bg, var(--white));
+        color: var(--fg, var(--ink));
+        box-shadow: var(--outline), var(--drop);
+        margin: var(--px) calc(var(--px) * 2) calc(var(--px) * 2) var(--px);
+        padding: clamp(16px, 3vw, 24px);
+      }
+      .stack > * + .box {
+        margin-top: calc(var(--stack, 16px) + var(--px));
+      }
+      .box--flat {
+        box-shadow: var(--outline);
+        margin: var(--px);
+      }
+      a.box,
+      .box--link {
+        text-decoration: none;
+        transition: transform 0.12s;
+        display: block;
+      }
+      @media (hover: hover) {
+        a.box:hover,
+        .box--link:hover {
+          transform: translate(-2px, -3px);
+        }
+      }
+      a.box:active,
+      .box--link:active {
+        transform: translate(var(--px), var(--px));
+        box-shadow: var(--outline);
+      }
+      .btn {
+        min-height: 48px;
+        margin: var(--px) calc(var(--px) * 2) calc(var(--px) * 2) var(--px);
+        background: var(--bg, var(--gold));
+        color: var(--fg, var(--ink));
+        box-shadow: var(--outline), var(--drop);
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        border: 0;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 20px;
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 1.1;
+        text-decoration: none;
+        transition: transform 0.1s;
+        display: inline-flex;
+      }
+      @media (hover: hover) {
+        .btn:hover {
+          transform: translate(-2px, -2px);
+        }
+      }
+      .btn:active {
+        transform: translate(var(--px), var(--px));
+        box-shadow: var(--outline);
+      }
+      .btn--small {
+        min-height: 40px;
+        padding: 6px 14px;
+        font-size: 1rem;
+      }
+      .btn svg {
+        flex: none;
+        width: 1.2em;
+        height: 1.2em;
+      }
+      .golden-ticket {
+        vertical-align: -0.15em;
+        color: var(--gold);
+        filter: drop-shadow(1px 0 0 var(--ink)) drop-shadow(-1px 0 0 var(--ink))
+          drop-shadow(0 1px 0 var(--ink)) drop-shadow(0 -1px 0 var(--ink));
+        margin-left: 0.25em;
+        display: inline-block;
+      }
+      .golden-ticket svg {
+        width: 1em;
+        height: 1em;
+        display: block;
+      }
+      .tag {
+        margin: var(--px);
+        background: var(--bg, var(--white));
+        color: var(--fg, var(--ink));
+        box-shadow: var(--outline);
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 10px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        line-height: 1.3;
+        display: inline-flex;
+      }
+      .sticker {
+        background: var(--bg, var(--gold));
+        color: var(--fg, var(--ink));
+        box-shadow: var(--outline), var(--drop);
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        rotate: var(--tilt, -4deg);
+        padding: 8px 16px;
+        font-weight: 700;
+        line-height: 1;
+        display: inline-block;
+      }
+      .dot {
+        background: var(--dot, var(--grass));
+        width: 10px;
+        height: 10px;
+        box-shadow: 0 0 0 2px var(--ink);
+        flex: none;
+      }
+      .dot--live {
+        --dot: var(--redstone);
+        animation: 1.4s steps(2, jump-none) infinite blink;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0.25;
+        }
+      }
+      .teeth {
+        height: calc(var(--px) * 3);
+        background: linear-gradient(90deg, var(--bg) 50%, transparent 0) 0 0 /
+          calc(var(--px) * 6) 100%;
+      }
+      .marquee {
+        background: var(--bg, var(--ink));
+        color: var(--fg, var(--paper));
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        padding-block: 12px;
+        font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+        font-weight: 600;
+        overflow: hidden;
+      }
+      .marquee__track {
+        will-change: transform;
+        gap: 2.5em;
+        padding-right: 2.5em;
+        animation: 40s linear infinite marquee;
+        display: inline-flex;
+      }
+      @keyframes marquee {
+        to {
+          transform: translate(-50%);
+        }
+      }
+      .prose {
+        font-size: 1.125rem;
+        line-height: 1.65;
+      }
+      .prose > * + * {
+        margin-top: 1.1em;
+      }
+      .prose h2 {
+        text-transform: uppercase;
+        margin-top: 1.8em;
+        font-size: clamp(1.625rem, 4vw, 2.25rem);
+      }
+      .prose h3 {
+        margin-top: 1.6em;
+        font-size: 1.375rem;
+      }
+      .prose ul,
+      .prose ol {
+        padding-left: 1.3em;
+      }
+      .prose li + li {
+        margin-top: 0.4em;
+      }
+      .prose a {
+        background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100%
+          0.45em no-repeat;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .prose a:hover {
+        background-size: 100% 100%;
+      }
+      .prose blockquote {
+        background: var(--white);
+        box-shadow: var(--outline);
+        margin-inline: 0;
+        padding: 16px 20px;
+      }
+      .prose img {
+        box-shadow: var(--outline);
+      }
+      .prose code {
+        background: var(--white);
+        box-shadow: 0 0 0 2px var(--ink);
+        padding: 2px 6px;
+        font-size: 0.9em;
+      }
+      .prose hr {
+        height: var(--px);
+        background: var(--ink);
+        border: 0;
+        margin-block: 2em;
+      }
+      .feed-row {
+        background: var(--paper);
+        min-height: 56px;
+        color: var(--ink);
+        box-shadow: var(--outline);
+        margin: var(--px);
+        grid-template-columns: 32px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 12px;
+        display: grid;
+        position: relative;
+      }
+      .feed-row--first {
+        padding-right: 32px;
+      }
+      .feed-row__first {
+        background: var(--gold);
+        color: var(--ink);
+        box-shadow: var(--outline);
+        font-family: var(--font-display);
+        letter-spacing: 0.02em;
+        padding: 1px 7px;
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        position: absolute;
+        top: -8px;
+        right: -8px;
+      }
+      .feed-row img {
+        width: 32px;
+        height: 32px;
+      }
+      .feed-row__head {
+        flex-direction: column;
+        gap: 2px;
+        text-decoration: none;
+        display: flex;
+      }
+      .feed-row__head img {
+        max-width: none;
+      }
+      .feed-row__live {
+        background: var(--twitch);
+        color: var(--white);
+        padding-bottom: 2px;
+      }
+      @media (hover: hover) {
+        a.feed-row__head:hover img {
+          box-shadow:
+            0 0 0 3px var(--ink),
+            0 0 0 6px var(--gold);
+        }
+        a.feed-row__live:hover {
+          background: var(--ink);
+        }
+      }
+      .feed-row__livetag {
+        text-align: center;
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-size: 0.625rem;
+        line-height: 1;
+      }
+      .feed-row__msg {
+        overflow-wrap: anywhere;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .feed-row__time {
+        opacity: 0.72;
+        margin-top: 2px;
+        font-size: 0.875rem;
+        display: block;
+      }
+      .feed-row__adv {
+        margin: 0 var(--px);
+        background: var(--bg);
+        color: var(--fg);
+        box-shadow: var(--outline);
+        font-family: var(--font-display);
+        letter-spacing: 0.02em;
+        vertical-align: 1px;
+        padding: 0 6px;
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        display: inline-block;
+      }
+      .feed-row__name {
+        font-weight: 700;
+        text-decoration-color: #16120f59;
+      }
+      .feed-row__name:hover {
+        background: var(--gold);
+        text-decoration-color: var(--ink);
+      }
+      .feed-row__obf {
+        font-family: var(--font-display);
+        letter-spacing: 0.02em;
+        opacity: 0.85;
+        white-space: nowrap;
+      }
+      .feed-row {
+        --flash: var(--redstone);
+      }
+      .feed-row[data-frame] {
+        --flash: var(--grass);
+      }
+      .feed-row[data-frame="challenge"] {
+        --flash: var(--amethyst);
+      }
+      .feed-row--in {
+        animation: 0.6s steps(6, jump-none) both feed-in;
+      }
+      @keyframes feed-in {
+        0% {
+          opacity: 0;
+          background: var(--flash);
+          transform: translateY(-12px);
+        }
+        50% {
+          opacity: 1;
+          background: var(--flash);
+          transform: none;
+        }
+      }
+      .skin {
+        image-rendering: auto;
+        object-fit: contain;
+        filter: drop-shadow(6px 6px #16120f38);
+      }
+      .head {
+        image-rendering: pixelated;
+        box-shadow: 0 0 0 3px var(--ink);
+        background: var(--white);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        :before,
+        :after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+        .marquee__track,
+        .feed-row--in {
+          animation: none;
+        }
+      }
+      .skip[data-astro-cid-hkbrpulz] {
+        z-index: 20;
+        background: var(--gold);
+        padding: 10px 14px;
+        font-weight: 700;
+        position: absolute;
+        top: -100px;
+        left: 8px;
+      }
+      .skip[data-astro-cid-hkbrpulz]:focus {
+        top: 8px;
+      }
+      .site-head[data-astro-cid-hkbrpulz] {
+        z-index: 10;
+        background: var(--bg);
+        color: var(--fg);
+        border-bottom: var(--px) solid var(--ink);
+        position: sticky;
+        top: 0;
+      }
+      .site-head__in[data-astro-cid-hkbrpulz] {
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px 24px;
+        min-height: 64px;
+        display: flex;
+      }
+      .logo[data-astro-cid-hkbrpulz] {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        white-space: nowrap;
+        align-items: center;
+        gap: 10px;
+        padding-block: 8px;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1;
+        text-decoration: none;
+        display: inline-flex;
+      }
+      .logo__mark[data-astro-cid-hkbrpulz] {
+        flex: none;
+        width: auto;
+        height: 36px;
+      }
+      .nav[data-astro-cid-hkbrpulz] {
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+      }
+      .nav[data-astro-cid-hkbrpulz] a[data-astro-cid-hkbrpulz] {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+        padding: 10px 12px;
+        font-size: 1.125rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: block;
+      }
+      .nav[data-astro-cid-hkbrpulz] .nav__shop[data-astro-cid-hkbrpulz] {
+        background: var(--gold);
+        color: var(--ink);
+        box-shadow: inset 0 0 0 3px var(--ink);
+      }
+      .nav[data-astro-cid-hkbrpulz] a[data-astro-cid-hkbrpulz]:hover,
+      .nav[data-astro-cid-hkbrpulz]
+        a[data-astro-cid-hkbrpulz][aria-current="page"] {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      [data-astro-cid-hkbrpulz][data-tone="ender"]
+        .nav[data-astro-cid-hkbrpulz]
+        a[data-astro-cid-hkbrpulz]:hover,
+      [data-astro-cid-hkbrpulz][data-tone="ender"]
+        .nav[data-astro-cid-hkbrpulz]
+        a[data-astro-cid-hkbrpulz][aria-current="page"] {
+        background: var(--paper);
+        color: var(--ink);
+      }
+      @media (width<=760px) {
+        .site-head__in[data-astro-cid-hkbrpulz] {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          padding-inline: 0;
+        }
+        .logo[data-astro-cid-hkbrpulz] {
+          padding: 10px var(--gutter) 4px;
+        }
+        .nav[data-astro-cid-hkbrpulz] {
+          padding: 0 calc(var(--gutter) - 10px) 6px;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+          overflow-x: auto;
+        }
+        .nav[data-astro-cid-hkbrpulz]::-webkit-scrollbar {
+          display: none;
+        }
+        .nav[data-astro-cid-hkbrpulz] a[data-astro-cid-hkbrpulz] {
+          padding: 8px 10px;
+          font-size: 1.0625rem;
+        }
+      }
+      .site-foot[data-astro-cid-hkbrpulz] {
+        background: var(--bg);
+        color: var(--fg);
+      }
+      .site-foot__in[data-astro-cid-hkbrpulz] {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 32px;
+        padding-block: 48px 56px;
+        display: grid;
+      }
+      .site-foot__logo[data-astro-cid-hkbrpulz] {
+        width: 160px;
+        margin: 0 0 12px -8px;
+      }
+      .site-foot__brand[data-astro-cid-hkbrpulz] {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .site-foot__nav[data-astro-cid-hkbrpulz] {
+        grid-template-columns: repeat(2, max-content);
+        gap: 6px 28px;
+        margin: 0;
+        padding: 0;
+        font-weight: 600;
+        list-style: none;
+        display: grid;
+      }
+      .site-foot__nav[data-astro-cid-hkbrpulz] a[data-astro-cid-hkbrpulz] {
+        padding-block: 4px;
+        display: inline-block;
+      }
+      .site-foot__legal[data-astro-cid-hkbrpulz] {
+        font-size: 0.9375rem;
+      }
+      .site-foot__legal[data-astro-cid-hkbrpulz]
+        p[data-astro-cid-hkbrpulz]
+        + p[data-astro-cid-hkbrpulz] {
+        margin-top: 8px;
+      }
+      .heart[data-astro-cid-hkbrpulz] {
+        color: var(--redstone);
+      }
+      .event-card[data-astro-cid-j3v25qam] {
+        height: calc(100% - var(--px) * 3);
+        flex-direction: column;
+        gap: 12px;
+        display: flex;
+      }
+      .event-card__tags[data-astro-cid-j3v25qam] {
+        margin: calc(var(--px) * -1);
+        flex-wrap: wrap;
+        gap: 2px;
+        display: flex;
+      }
+      .event-card__tags[data-astro-cid-j3v25qam] .tag[data-astro-cid-j3v25qam] {
+        white-space: normal;
+      }
+      .event-card__state[data-astro-cid-j3v25qam][data-state="upcoming"] {
+        --bg: var(--grass);
+      }
+      .event-card__state[data-astro-cid-j3v25qam][data-state="today"] {
+        --bg: var(--gold);
+      }
+      .event-card__state[data-astro-cid-j3v25qam][data-state="live"] {
+        --bg: var(--redstone);
+      }
+      .event-card__state[data-astro-cid-j3v25qam][data-state="past"] {
+        --bg: var(--paper);
+      }
+      .event-card[data-astro-cid-j3v25qam] .h-3[data-astro-cid-j3v25qam] {
+        overflow-wrap: anywhere;
+      }
+      .event-card__foot[data-astro-cid-j3v25qam] {
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: auto;
+        padding-top: 4px;
+        display: flex;
+      }
+      .event-card__heads[data-astro-cid-j3v25qam] {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        padding: 0 0 0 3px;
+        list-style: none;
+        display: flex;
+      }
+      .event-card__heads[data-astro-cid-j3v25qam] img[data-astro-cid-j3v25qam] {
+        width: 28px;
+        height: 28px;
+      }
+      .event-card__more-people[data-astro-cid-j3v25qam] {
+        font-family: var(--font-display);
+        font-weight: 700;
+        line-height: 28px;
+      }
+      .event-card__go[data-astro-cid-j3v25qam] {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        white-space: nowrap;
+        margin-left: auto;
+        font-weight: 700;
+      }
+      .player[data-astro-cid-ehcjw5az] {
+        background: var(--white);
+        color: var(--ink);
+        box-shadow: var(--outline), var(--drop);
+        margin: var(--px) calc(var(--px) * 2) calc(var(--px) * 2) var(--px);
+        content-visibility: auto;
+        contain-intrinsic-size: auto 300px;
+        flex-direction: column;
+        display: flex;
+        container-type: inline-size;
+      }
+      @container (width<=230px) {
+        .player__foot[data-astro-cid-ehcjw5az] {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0;
+          padding-bottom: 2px;
+        }
+        .player__name[data-astro-cid-ehcjw5az] {
+          font-size: 1rem;
+        }
+        .player__socials[data-astro-cid-ehcjw5az] {
+          margin-left: -8px;
+        }
+      }
+      .player__stage[data-astro-cid-ehcjw5az] {
+        background: var(--bg);
+        aspect-ratio: 1/1.05;
+        border-bottom: var(--px) solid var(--ink);
+        position: relative;
+        overflow: hidden;
+      }
+      .player__skin[data-astro-cid-ehcjw5az] {
+        transform-origin: 50% 100%;
+        width: 100%;
+        height: 96%;
+        transition: transform 0.2s;
+        position: absolute;
+        inset: 8% 0 -4%;
+      }
+      @media (hover: hover) {
+        .player[data-astro-cid-ehcjw5az]:hover
+          .player__skin[data-astro-cid-ehcjw5az] {
+          transform: scale(1.06) rotate(-2deg);
+        }
+        .player[data-astro-cid-ehcjw5az]:has(.player__link:hover)
+          .player__name[data-astro-cid-ehcjw5az] {
+          text-underline-offset: 3px;
+          text-decoration: underline 2px;
+        }
+      }
+      .player__stage-link[data-astro-cid-ehcjw5az] {
+        z-index: 1;
+        position: absolute;
+        inset: 0;
+      }
+      .player__live[data-astro-cid-ehcjw5az],
+      .player__role[data-astro-cid-ehcjw5az] {
+        z-index: 2;
+      }
+      .player__link[data-astro-cid-ehcjw5az] {
+        color: inherit;
+        text-decoration: none;
+      }
+      .player__link[data-astro-cid-ehcjw5az]:focus-visible {
+        outline-offset: -3px;
+      }
+      .player__logo[data-astro-cid-ehcjw5az] {
+        width: 40px;
+        height: 40px;
+        box-shadow: 0 0 0 3px var(--ink);
+        background: var(--white);
+        border-radius: 50%;
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+      }
+      .player__live[data-astro-cid-ehcjw5az] {
+        text-decoration: none;
+        position: absolute;
+        top: 6px;
+        right: 6px;
+      }
+      .player__role[data-astro-cid-ehcjw5az] {
+        white-space: normal;
+        max-width: calc(100% - 20px);
+        font-size: 0.8125rem;
+        position: absolute;
+        top: 6px;
+        left: 6px;
+      }
+      .player__live[data-astro-cid-ehcjw5az][hidden] {
+        display: none;
+      }
+      .player__foot[data-astro-cid-ehcjw5az] {
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        min-height: 52px;
+        padding: 8px 10px;
+        display: flex;
+      }
+      .player__name[data-astro-cid-ehcjw5az] {
+        overflow-wrap: break-word;
+        min-width: 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.1;
+      }
+      .player__socials[data-astro-cid-ehcjw5az] {
+        flex: none;
+        gap: 2px;
+        margin: 0 -6px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+      }
+      .player__socials[data-astro-cid-ehcjw5az] a[data-astro-cid-ehcjw5az] {
+        place-items: center;
+        width: 36px;
+        height: 40px;
+        display: grid;
+      }
+      .player__socials[data-astro-cid-ehcjw5az]
+        a[data-astro-cid-ehcjw5az]:hover {
+        background: var(--ink);
+        color: var(--gold);
+      }
+      .player--compact[data-astro-cid-ehcjw5az]
+        .player__foot[data-astro-cid-ehcjw5az] {
+        text-align: center;
+        justify-content: center;
+        min-height: 0;
+      }
+      .player--compact[data-astro-cid-ehcjw5az]
+        .player__name[data-astro-cid-ehcjw5az] {
+        font-size: 1rem;
+      }
+      .hero[data-astro-cid-lcdefpme] {
+        padding-block: clamp(32px, 6vw, 72px) 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero__in[data-astro-cid-lcdefpme] {
+        z-index: 1;
+        position: relative;
+      }
+      .hero__logo[data-astro-cid-lcdefpme] {
+        margin-left: -8px;
+      }
+      .hero__logo[data-astro-cid-lcdefpme] img[data-astro-cid-lcdefpme] {
+        filter: drop-shadow(6px 6px #00000059);
+        width: min(80vw, 440px);
+      }
+      .hero__crew[data-astro-cid-lcdefpme] {
+        padding-inline: var(--gutter);
+        justify-content: center;
+        align-items: flex-end;
+        gap: clamp(0px, 2vw, 32px);
+        margin-top: clamp(16px, 3vw, 32px);
+        display: flex;
+      }
+      .hero__crew[data-astro-cid-lcdefpme] img[data-astro-cid-lcdefpme] {
+        width: clamp(88px, 17vw, 200px);
+        height: clamp(150px, 29vw, 340px);
+        animation: 3.2s ease-in-out infinite hop;
+        animation-delay: calc(var(--i) * -0.7s);
+        margin-bottom: -6px;
+      }
+      @keyframes hop {
+        0%,
+        to {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      @media (width<=560px) {
+        .hero__crew[data-astro-cid-lcdefpme]
+          img[data-astro-cid-lcdefpme]:nth-child(n + 4) {
+          display: none;
+        }
+        .hero__crew[data-astro-cid-lcdefpme] img[data-astro-cid-lcdefpme] {
+          width: 30vw;
+          height: 50vw;
+        }
+      }
+      @media (width>=1200px) {
+        .hero[data-astro-cid-lcdefpme] {
+          padding-top: 72px;
+        }
+        .hero__text[data-astro-cid-lcdefpme] {
+          max-width: 500px;
+          padding-bottom: 72px;
+        }
+        .hero__crew[data-astro-cid-lcdefpme] {
+          right: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+          gap: 0;
+          margin: 0;
+          padding: 0;
+          position: absolute;
+          bottom: 44px;
+        }
+        .hero__crew[data-astro-cid-lcdefpme] img[data-astro-cid-lcdefpme] {
+          width: 132px;
+          height: 230px;
+          margin-left: -24px;
+        }
+        .hero__crew[data-astro-cid-lcdefpme]
+          img[data-astro-cid-lcdefpme]:nth-child(odd) {
+          width: 168px;
+          height: 290px;
+        }
+      }
+      .ground[data-astro-cid-lcdefpme] {
+        border-top: var(--px) solid var(--ink);
+        background:
+          linear-gradient(90deg, var(--grass) 50%, transparent 0) 0 16px / 24px
+            8px repeat-x,
+          linear-gradient(var(--grass) 0 16px, var(--dirt) 16px);
+        height: 44px;
+        position: relative;
+      }
+      .home-events[data-astro-cid-lcdefpme] {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .live__row[data-astro-cid-lcdefpme] {
+        --gap: 12px 24px;
+      }
+      .live__list[data-astro-cid-lcdefpme] {
+        --gap: 4px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .live__list[data-astro-cid-lcdefpme] a[data-astro-cid-lcdefpme] {
+        text-decoration: none;
+      }
+      .figure[data-astro-cid-lcdefpme] {
+        flex-direction: column-reverse;
+        justify-content: space-between;
+        gap: 12px;
+        display: flex;
+      }
+      .figures[data-astro-cid-lcdefpme] {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        margin: 0;
+      }
+      .figure[data-astro-cid-lcdefpme] dt[data-astro-cid-lcdefpme] {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-weight: 600;
+      }
+      .figure[data-astro-cid-lcdefpme] dd[data-astro-cid-lcdefpme] {
+        min-height: 1em;
+        margin: 0;
+        font-size: clamp(2.5rem, 7vw, 4rem);
+        font-weight: 700;
+        line-height: 1;
+      }
+      .history[data-astro-cid-lcdefpme] {
+        align-items: center;
+        gap: 40px;
+        display: grid;
+      }
+      .history__logos[data-astro-cid-lcdefpme] {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+      }
+      .history__logos[data-astro-cid-lcdefpme] li[data-astro-cid-lcdefpme] {
+        rotate: var(--tilt);
+        background: var(--white);
+        box-shadow: var(--outline), var(--drop);
+        padding: 8px;
+      }
+      .history__logos[data-astro-cid-lcdefpme] img[data-astro-cid-lcdefpme] {
+        aspect-ratio: 1;
+        object-fit: contain;
+        width: 100%;
+      }
+      @media (width>=900px) {
+        .history[data-astro-cid-lcdefpme] {
+          grid-template-columns: 1.1fr 1fr;
+        }
+        .history__logos[data-astro-cid-lcdefpme] {
+          grid-template-columns: repeat(2, 1fr);
+          justify-self: end;
+          max-width: 360px;
+        }
+      }
+    </style>
+    <script type="module" src="/_astro/page.CMFgH77u.js"></script>
+  </head>
+  <body data-astro-cid-hkbrpulz>
+    <a class="skip" href="#inhalt" data-astro-cid-hkbrpulz>Zum Inhalt</a>
+    <header class="site-head" data-tone="ender" data-astro-cid-hkbrpulz>
+      <div class="wrap site-head__in" data-astro-cid-hkbrpulz>
+        <a
+          class="logo"
+          href="/"
+          aria-label="CraftAttack Startseite"
+          data-astro-cid-hkbrpulz
+          ><img
+            class="logo__mark"
+            src="/img/ca14-mark.webp"
+            alt=""
+            width="45"
+            height="36"
+            decoding="async"
+            data-astro-cid-hkbrpulz
+          /><span class="logo__text" data-astro-cid-hkbrpulz
+            >Craft<wbr data-astro-cid-hkbrpulz />Attack</span
+          ></a
+        >
+        <nav aria-label="Hauptnavigation" data-astro-cid-hkbrpulz>
+          <ul class="nav" data-astro-cid-hkbrpulz>
+            <li data-astro-cid-hkbrpulz>
+              <a href="/teilnehmer/" data-astro-cid-hkbrpulz>Teilnehmer</a>
+            </li>
+            <li data-astro-cid-hkbrpulz>
+              <a href="/events/" data-astro-cid-hkbrpulz>Events</a>
+            </li>
+            <li data-astro-cid-hkbrpulz>
+              <a href="/clips/" data-astro-cid-hkbrpulz>Clips</a>
+            </li>
+            <li data-astro-cid-hkbrpulz>
+              <a href="/stats/" data-astro-cid-hkbrpulz>Stats</a>
+            </li>
+            <li data-astro-cid-hkbrpulz>
+              <a href="/staffeln/" data-astro-cid-hkbrpulz>Staffeln</a>
+            </li>
+            <li data-astro-cid-hkbrpulz>
+              <a href="/downloads/" data-astro-cid-hkbrpulz>Downloads</a>
+            </li>
+            <li data-astro-cid-hkbrpulz>
+              <a
+                class="nav__shop"
+                href="https://craftattack.shop"
+                target="_blank"
+                rel="noopener"
+                data-astro-cid-hkbrpulz
+                >Merch</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="inhalt" data-astro-cid-hkbrpulz>
+      <section class="block hero" data-tone="ender" data-astro-cid-lcdefpme>
+        <div class="wrap hero__in" data-astro-cid-lcdefpme>
+          <div
+            class="hero__text stack"
+            style="--stack: 20px"
+            data-astro-cid-lcdefpme
+          >
+            <p class="eyebrow" data-astro-cid-lcdefpme>
+              Staffel 14 · seit 2014
+            </p>
+            <h1 class="hero__logo" data-astro-cid-lcdefpme>
+              <img
+                src="/img/ca14-wordmark.webp"
+                srcset="
+                  /img/ca14-wordmark-480.webp 480w,
+                  /img/ca14-wordmark.webp     880w
+                "
+                sizes="(max-width: 560px) 80vw, 440px"
+                alt="CraftAttack 14"
+                width="880"
+                height="591"
+                fetchpriority="high"
+                decoding="async"
+                data-astro-cid-lcdefpme
+              />
+            </h1>
+            <p class="lead" data-astro-cid-lcdefpme>
+              114 Creator, eine Welt, null Plan. Hier siehst du, wer dabei ist,
+              wer gerade live ist und wer schon wieder gestorben ist.
+            </p>
+            <div class="cluster" data-astro-cid-lcdefpme>
+              <a
+                class="btn"
+                data-tone="lava"
+                href="/teilnehmer/"
+                data-astro-cid-lcdefpme
+                >Wer ist dabei?
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M13 5h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2h-2v-4H3v-6h10V5Z"
+                  ></path></svg></a
+              ><a
+                class="btn"
+                data-tone="white"
+                href="/stats/"
+                data-astro-cid-lcdefpme
+                >Live-Stats</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="hero__crew" aria-hidden="true" data-astro-cid-lcdefpme>
+          <img
+            class="skin"
+            data-hero
+            alt=""
+            width="240"
+            height="400"
+            decoding="async"
+            style="--i: 0"
+            data-astro-cid-lcdefpme
+          /><img
+            class="skin"
+            data-hero
+            alt=""
+            width="240"
+            height="400"
+            decoding="async"
+            style="--i: 1"
+            data-astro-cid-lcdefpme
+          /><img
+            class="skin"
+            data-hero
+            alt=""
+            width="240"
+            height="400"
+            decoding="async"
+            style="--i: 2"
+            data-astro-cid-lcdefpme
+          /><img
+            class="skin"
+            data-hero
+            alt=""
+            width="240"
+            height="400"
+            decoding="async"
+            style="--i: 3"
+            data-astro-cid-lcdefpme
+          /><img
+            class="skin"
+            data-hero
+            alt=""
+            width="240"
+            height="400"
+            decoding="async"
+            style="--i: 4"
+            data-astro-cid-lcdefpme
+          /><noscript
+            ><img
+              class="skin"
+              src="/skins/caravas.webp"
+              alt=""
+              width="240"
+              height="400"
+              style="--i: 0"
+              data-astro-cid-lcdefpme
+            /><img
+              class="skin"
+              src="/skins/felikah.webp"
+              alt=""
+              width="240"
+              height="400"
+              style="--i: 1"
+              data-astro-cid-lcdefpme
+            /><img
+              class="skin"
+              src="/skins/rotpilz.webp"
+              alt=""
+              width="240"
+              height="400"
+              style="--i: 2"
+              data-astro-cid-lcdefpme
+            /><img
+              class="skin"
+              src="/skins/mahluna.webp"
+              alt=""
+              width="240"
+              height="400"
+              style="--i: 3"
+              data-astro-cid-lcdefpme
+            /><img
+              class="skin"
+              src="/skins/larslp.webp"
+              alt=""
+              width="240"
+              height="400"
+              style="--i: 4"
+              data-astro-cid-lcdefpme
+            /><style>
+              {'.hero__crew img[data-hero]{display:none}'}
+            </style></noscript
+          >
+        </div>
+        <script>
+          (function () {
+            const pool = [
+              ["aditotoro", "aditotoro", "aditotoro", "grass"],
+              ["alphastein", "Alphastein", "alphastein", "sky"],
+              ["anaaja", "anaaja", "anaaja", "gold"],
+              ["annagazanis", "AnnaGazanis", "annagazanis", "grass"],
+              ["arfore", "Arfore", "arfore", "pink"],
+              ["askation", "Askation", "askationyt", "amethyst"],
+              ["awesomeelina", "AwesomeElina", "awesomeelina", "grass"],
+              ["baastizockt", "baastiZockt", "baastizockt", "grass"],
+              ["balui", "Balui", "baluilp", "diamond"],
+              ["bastighg", "BastiGHG", "bastighg", "sky"],
+              ["benx", "Benx", "", "diamond"],
+              ["blizzor", "Blizzor", "blizzor", "amethyst"],
+              ["bonjwa", "bonjwa", "bonjwa", "pink"],
+              ["caravas", "Caravas", "caravasyt", "redstone"],
+              ["castcrafter", "CastCrafter", "castcrafter", "amethyst"],
+              ["chefstrobel", "chefstrobel", "chefstrobel", "grass"],
+              ["clym", "Clym", "clym", "diamond"],
+              ["crocodileandy", "Crocodileandy", "crocodileandytv", "amethyst"],
+              ["debitorlp", "DebitorLP", "debitorlp", "grass"],
+              ["dersterzik", "DerSterzik", "sterzik", "sky"],
+              ["dhalucard", "Dhalucard", "dhalucard", "gold"],
+              ["dienessyy", "nessyssary", "nessyssary", "sky"],
+              ["dimeax", "Dimeax", "dimeax", "diamond"],
+              ["doctorfroid", "Der Olli", "doktorfroid", "grass"],
+              ["doctorfroid-powlster", "Powlster", "doktorfroid", "diamond"],
+              ["earliboy", "earliboy", "earliboy", "amethyst"],
+              ["einfachgustaf", "EinfachGustaf", "", "diamond"],
+              ["einholzkopf", "einHolzkopf", "einholzkopf", "grass"],
+              ["eisteelepeach", "EisteeLePeach", "eisteelepeach_1", "diamond"],
+              ["eliasn97", "eliasn97", "eliasn97", "amethyst"],
+              ["elquaria", "Elquaria", "elquaria", "grass"],
+              ["exsl95", "Exsl95", "exsl95", "redstone"],
+              ["fabo", "Fabo", "fabo", "grass"],
+              ["faister", "Faister", "faister", "redstone"],
+              ["felikah", "Felikah", "felikah", "diamond"],
+              ["filow", "Filow", "filow", "pink"],
+              ["flocke", "Flocke", "flocke", "gold"],
+              ["fregepaul", "fregepaul", "fregepaul", "grass"],
+              ["fuxelbau", "Fuxelbau", "fuxelbau", "gold"],
+              ["gambo", "Gambo", "notgambo", "grass"],
+              ["gamerstime", "GTimeTV", "gtimetv", "sky"],
+              ["gommehd", "GommeHD", "gommehd", "sky"],
+              ["halbzwilling", "Halbzwilling", "halbzwilling", "gold"],
+              ["handofblood", "HandOfBlood", "handofblood", "gold"],
+              ["henkenbergen", "Henkenbergen", "henke", "gold"],
+              ["herrbergmann", "HerrBergmann", "HerrBergmann", "redstone"],
+              ["honeypuu", "Honeypuu", "honeypuu", "grass"],
+              ["huytastic", "Huytastic", "huytastic", "gold"],
+              ["iicrimax", "iiCrimax", "", "redstone"],
+              ["ijennyan", "JenNyan", "jennyan", "diamond"],
+              ["inoiizy", "inoiizy", "inoiizy", "grass"],
+              ["ioser100", "iOser100", "", "diamond"],
+              ["justnoah", "justNoah", "justnoah", "gold"],
+              ["kedos", "Kedos", "kedos", "gold"],
+              ["krokoboss", "Krokoboss", "krokoboss", "grass"],
+              ["larslp", "LarsLP", "larslp_live", "diamond"],
+              ["lesleybunny", "LesleyBunny", "lesleybunny", "grass"],
+              ["letshugo", "LetsHugo", "letshugotv", "redstone"],
+              ["logo", "Logo", "logo", "gold"],
+              ["lukeucraft", "LukeUCraft", "lukeucraft", "pink"],
+              ["mahluna", "Mahluna", "mahluna", "diamond"],
+              ["maudado", "maudado", "maudado", "pink"],
+              ["maxim", "Maxim", "maxim", "gold"],
+              ["merleperle", "merleperle", "merleperle", "sky"],
+              ["metashi12", "metashi12", "metashi12", "gold"],
+              ["mexify", "Mexify", "mexify", "diamond"],
+              ["mienah", "mienah", "mienah", "gold"],
+              ["minuself", "MinusElf", "minuself", "amethyst"],
+              ["montanablack88", "MontanaBlack88", "montanablack88", "pink"],
+              ["mooo", "MOOO", "mooo", "amethyst"],
+              ["mrmoregame", "MrMoregame", "mrmoregame", "pink"],
+              ["niek", "Niek", "niekbeats", "sky"],
+              ["nooreax", "nooreax", "nooreax", "amethyst"],
+              ["norman", "NORMAN", "norman", "redstone"],
+              ["noriskk", "NoRiskk", "norisk", "grass"],
+              ["noway4u", "noway4u", "noway4u_sir", "amethyst"],
+              ["paluten", "Paluten", "paluten", "gold"],
+              ["papaplatte", "Papaplatte", "papaplatte", "grass"],
+              ["petrit", "Petrit", "petrit", "gold"],
+              ["platin", "Platin", "platin", "sky"],
+              ["pumi", "Pumi", "pumi", "diamond"],
+              ["reeze", "Reeze", "reeze", "gold"],
+              ["repaz", "Repaz", "repaz", "pink"],
+              ["rewinside", "Rewinside", "rewinside", "amethyst"],
+              ["rgbpixel", "RGBPixel", "rgbpixl", "sky"],
+              ["rohaze", "Rohaze", "xrohat", "diamond"],
+              ["rosemondy", "rosemondy", "rosemondy", "sky"],
+              ["rotpilz", "Rotpilz", "rotpilz", "sky"],
+              ["rumathra", "Rumathra", "rumathra", "gold"],
+              ["rvnxmango", "RvNxMango", "rvnxmango", "gold"],
+              ["ryole", "Ryole", "ryole", "gold"],
+              ["schradin", "Schradin", "schradin", "sky"],
+              ["sebo", "Sebo", "sebo", "gold"],
+              ["sidneyeweka", "sidneyeweka", "sidneyeweka", "sky"],
+              ["sintica", "Sintica", "sinticalive", "gold"],
+              ["spacemitx", "SpaceMitX", "spacemitx", "grass"],
+              [
+                "sparkofphoenixtv",
+                "sparkofphoenixtv",
+                "sparkofphoenixtv",
+                "sky",
+              ],
+              ["stegi", "Stegi", "stegi", "diamond"],
+              ["syou", "SYou", "syoutv", "redstone"],
+              ["thejocraft", "TheJoCraft", "thejocraft_live", "sky"],
+              ["tobifas", "tobifas", "tobifas", "gold"],
+              ["toobad", "TooBad", "", "gold"],
+              ["tridanyt", "TriDanYT", "", "sky"],
+              ["trymacs", "Trymacs", "trymacs", "diamond"],
+              ["upminaa", "upminaa", "upminaa", "redstone"],
+              ["urutox", "Urutox", "urutox", "pink"],
+              ["varion", "varion", "varion", "sky"],
+              ["veni", "Veni", "veni", "diamond"],
+              ["vollmarcant", "Vollmarcant", "vollmarcant", "pink"],
+              ["wichtiger", "Wichtiger", "wichtiger", "gold"],
+              ["willygaminghd", "WillyGamingHD", "niklaswilson", "amethyst"],
+              ["zander", "Zander", "zander", "amethyst"],
+              ["zarbex", "Zarbex", "zarbex", "sky"],
+              ["zombey", "Zombey", "zombey", "grass"],
+            ];
+            const guests = ["homie20006"];
+            const GUEST_CHANCE = 0.3333333333333333;
+
+            // Shuffle once per page view; the first five go to the hero, the next eight to "Die Crew".
+            for (let i = pool.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            window.__crew = pool;
+            const hero = pool.slice(0, 5).map((p) => p[0]);
+            guests.forEach((id) => {
+              if (Math.random() < GUEST_CHANCE)
+                hero[Math.floor(Math.random() * hero.length)] = id;
+            });
+            document.querySelectorAll("img[data-hero]").forEach((img, i) => {
+              if (hero[i]) img.src = "/skins/" + hero[i] + ".webp";
+            });
+          })();
+        </script>
+        <div class="ground" data-astro-cid-lcdefpme></div>
+      </section>
+      <div
+        class="marquee"
+        data-tone="ender-2"
+        aria-hidden="true"
+        data-astro-cid-lcdefpme
+      >
+        <div class="marquee__track" data-astro-cid-lcdefpme>
+          <span data-astro-cid-lcdefpme>CraftAttack 14 ✦</span
+          ><span data-astro-cid-lcdefpme>114 Creator ✦</span
+          ><span data-astro-cid-lcdefpme>Eine Welt ✦</span
+          ><span data-astro-cid-lcdefpme>Live-Stats ✦</span
+          ><span data-astro-cid-lcdefpme>Map-Downloads ✦</span
+          ><span data-astro-cid-lcdefpme>CraftAttack 14 ✦</span
+          ><span data-astro-cid-lcdefpme>114 Creator ✦</span
+          ><span data-astro-cid-lcdefpme>Eine Welt ✦</span
+          ><span data-astro-cid-lcdefpme>Live-Stats ✦</span
+          ><span data-astro-cid-lcdefpme>Map-Downloads ✦</span>
+        </div>
+      </div>
+      <section
+        class="block block--tight live"
+        data-tone="twitch"
+        id="live"
+        hidden
+        data-astro-cid-lcdefpme
+      >
+        <div class="wrap" data-astro-cid-lcdefpme>
+          <div class="cluster live__row" data-astro-cid-lcdefpme>
+            <h2 class="h-3 cluster" style="--gap: 10px" data-astro-cid-lcdefpme>
+              <span class="dot dot--live" data-astro-cid-lcdefpme></span>Gerade
+              live
+            </h2>
+            <ul
+              class="cluster live__list"
+              id="live-list"
+              data-astro-cid-lcdefpme
+            ></ul>
+          </div>
+        </div>
+      </section>
+      <section class="block" data-tone="paper" data-astro-cid-lcdefpme>
+        <div class="wrap" data-astro-cid-lcdefpme>
+          <div class="section-head" data-astro-cid-lcdefpme>
+            <h2 class="h-2" data-astro-cid-lcdefpme>Events</h2>
+            <a
+              class="btn btn--small"
+              data-tone="white"
+              href="/events/"
+              data-astro-cid-lcdefpme
+              >Alle Events</a
+            >
+          </div>
+          <ul
+            class="grid home-events"
+            style="--min: 280px"
+            data-astro-cid-lcdefpme
+          >
+            <li data-astro-cid-lcdefpme>
+              <a
+                class="box event-card"
+                href="/events/craftattack-14/hugo-drachenei-manhunt/"
+                data-tone="white"
+                data-event-date="2026-10-30"
+                data-event-time="18:00"
+                data-event-end-time="19:32"
+                data-astro-cid-j3v25qam
+                ><div class="event-card__tags" data-astro-cid-j3v25qam>
+                  <span class="tag" data-tone="amethyst" data-astro-cid-j3v25qam
+                    ><time datetime="2026-10-30" data-astro-cid-j3v25qam
+                      >Fr., 30. Oktober 2026</time
+                    ></span
+                  ><span class="tag" data-tone="white" data-astro-cid-j3v25qam
+                    >18:00 bis 19:32 Uhr</span
+                  ><span
+                    class="tag event-card__state"
+                    data-state="past"
+                    data-event-state
+                    data-astro-cid-j3v25qam
+                    >Vorbei</span
+                  >
+                </div>
+                <h3 class="h-3" data-astro-cid-j3v25qam="true">
+                  LetsHugo Drachenei Manhunt
+                </h3>
+                <p data-astro-cid-j3v25qam>
+                  LetsHugo veranstaltet ein Manhunt - Der Gewinner bekommt das
+                  Drachenei
+                </p>
+                <div class="event-card__foot" data-astro-cid-j3v25qam>
+                  <ul
+                    class="event-card__heads"
+                    aria-label="14 dabei"
+                    data-astro-cid-j3v25qam
+                  >
+                    <li data-astro-cid-j3v25qam>
+                      <img
+                        class="head"
+                        src="/skins/letshugo-head.webp"
+                        alt="LetsHugo"
+                        title="LetsHugo"
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
+                        data-astro-cid-j3v25qam
+                      />
+                    </li>
+                    <li data-astro-cid-j3v25qam>
+                      <img
+                        class="head"
+                        src="/skins/alphastein-head.webp"
+                        alt="Alphastein"
+                        title="Alphastein"
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
+                        data-astro-cid-j3v25qam
+                      />
+                    </li>
+                    <li data-astro-cid-j3v25qam>
+                      <img
+                        class="head"
+                        src="/skins/awesomeelina-head.webp"
+                        alt="AwesomeElina"
+                        title="AwesomeElina"
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
+                        data-astro-cid-j3v25qam
+                      />
+                    </li>
+                    <li data-astro-cid-j3v25qam>
+                      <img
+                        class="head"
+                        src="/skins/dimeax-head.webp"
+                        alt="Dimeax"
+                        title="Dimeax"
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
+                        data-astro-cid-j3v25qam
+                      />
+                    </li>
+                    <li data-astro-cid-j3v25qam>
+                      <img
+                        class="head"
+                        src="/skins/earliboy-head.webp"
+                        alt="earliboy"
+                        title="earliboy"
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
+                        data-astro-cid-j3v25qam
+                      />
+                    </li>
+                    <li data-astro-cid-j3v25qam>
+                      <img
+                        class="head"
+                        src="/skins/einholzkopf-head.webp"
+                        alt="einHolzkopf"
+                        title="einHolzkopf"
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
+                        data-astro-cid-j3v25qam
+                      />
+                    </li>
+                    <li class="event-card__more-people" data-astro-cid-j3v25qam>
+                      +8
+                    </li>
+                  </ul>
+                  <span
+                    class="event-card__go"
+                    aria-hidden="true"
+                    data-astro-cid-j3v25qam
+                    >Ansehen →</span
+                  >
+                </div></a
+              >
+              <script type="module">
+                var e = new Intl.DateTimeFormat(`en-CA`, {
+                  timeZone: `Europe/Berlin`,
+                  year: `numeric`,
+                  month: `2-digit`,
+                  day: `2-digit`,
+                  hour: `2-digit`,
+                  minute: `2-digit`,
+                  hourCycle: `h23`,
+                });
+                function t(t = new Date()) {
+                  let n = Object.fromEntries(
+                    e.formatToParts(t).map((e) => [e.type, e.value]),
+                  );
+                  return `${n.year}-${n.month}-${n.day}T${n.hour}:${n.minute}`;
+                }
+                function n({ date: e, end: t, time: n, endTime: r }, i) {
+                  let a = i.slice(0, 10),
+                    o = t ?? e;
+                  return o < a || (r && `${o}T${r}` <= i)
+                    ? `past`
+                    : e > a
+                      ? `upcoming`
+                      : !n || `${e}T${n}` > i
+                        ? `today`
+                        : `live`;
+                }
+                var r = {
+                  upcoming: `Kommt noch`,
+                  today: `Heute`,
+                  live: `Läuft`,
+                  past: `Vorbei`,
+                };
+                (new Intl.DateTimeFormat(`de-DE`, {
+                  weekday: `short`,
+                  day: `numeric`,
+                  month: `long`,
+                  year: `numeric`,
+                  timeZone: `UTC`,
+                }),
+                  new Intl.DateTimeFormat(`de-DE`, {
+                    day: `numeric`,
+                    month: `long`,
+                    timeZone: `UTC`,
+                  }));
+                var i = {
+                    upcoming: `next`,
+                    today: `next`,
+                    live: `live`,
+                    past: `past`,
+                  },
+                  a = t();
+                (document.querySelectorAll(`[data-event-date]`).forEach((e) => {
+                  let {
+                      eventDate: t,
+                      eventEnd: o,
+                      eventTime: s,
+                      eventEndTime: c,
+                    } = e.dataset,
+                    l = n({ date: t, end: o, time: s, endTime: c }, a),
+                    u = e.querySelector(`[data-event-state]`);
+                  u &&
+                    u.dataset.state !== l &&
+                    ((u.dataset.state = l), (u.textContent = r[l]));
+                  let d = e.closest(`li`),
+                    f = d?.parentElement?.closest(`[data-event-list]`),
+                    p = document.querySelector(`[data-event-list="${i[l]}"]`);
+                  d &&
+                    f &&
+                    p &&
+                    f !== p &&
+                    (l === `past` ? p.prepend(d) : p.append(d));
+                }),
+                  document
+                    .querySelectorAll(`[data-event-list]`)
+                    .forEach((e) => {
+                      let t = e.closest(`[data-event-group]`);
+                      t && (t.hidden = e.children.length === 0);
+                    }));
+              </script>
+            </li>
+            <li data-astro-cid-lcdefpme>
+              <a
+                class="box event-card"
+                href="/events/craftattack-14/atlantis-show/"
+                data-tone="white"
+                data-event-date="2026-10-27"
+                data-event-time="20:30"
+                data-astro-cid-j3v25qam
+                ><div class="event-card__tags" data-astro-cid-j3v25qam>
+                  <span class="tag" data-tone="amethyst" data-astro-cid-j3v25qam
+                    ><time datetime="2026-10-27" data-astro-cid-j3v25qam
+                      >Di., 27. Oktober 2026</time
+                    ></span
+                  ><span class="tag" data-tone="white" data-astro-cid-j3v25qam
+                    >20:30 Uhr</span
+                  ><span
+                    class="tag event-card__state"
+                    data-state="past"
+                    data-event-state
+                    data-astro-cid-j3v25qam
+                    >Vorbei</span
+                  >
+                </div>
+                <h3 class="h-3" data-astro-cid-j3v25qam="true">
+                  Live-Show im Atlantis Theater
+                </h3>
+                <p data-astro-cid-j3v25qam>
+                  Save the Date: Dienstag, 27.10., 20:30 Uhr. Unterhaltungs-Show
+                  im werdenden Atlantis.
+                </p>
+                <div class="event-card__foot" data-astro-cid-j3v25qam>
+                  <ul
+                    class="event-card__heads"
+                    aria-label="5 dabei"
+                    data-astro-cid-j3v25qam
+                  >
+                    <li data-astro-cid-j3v25qam>
+                      <img
+                        class="head"
+                        src="/skins/crocodileandy-head.webp"
+                        alt="Crocodileandy"
+                        title="Crocodileandy"
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
+                        data-astro-cid-j3v25qam
+                      />
+                    </li>
+                    <li data-astro-cid-j3v25qam>
+                      <img
+                        class="head"
+                        src="/skins/papaplatte-head.webp"
+                        alt="Papaplatte"
+                        title="Papaplatte"
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
+                        data-astro-cid-j3v25qam
+                      />
+                    </li>
+                    <li data-astro-cid-j3v25qam>
+                      <img
+                        class="head"
+                        src="/skins/rotpilz-head.webp"
+                        alt="Rotpilz"
+                        title="Rotpilz"
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
+                        data-astro-cid-j3v25qam
+                      />
+                    </li>
+                    <li data-astro-cid-j3v25qam>
+                      <img
+                        class="head"
+                        src="/skins/balui-head.webp"
+                        alt="Balui"
+                        title="Balui"
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
+                        data-astro-cid-j3v25qam
+                      />
+                    </li>
+                    <li data-astro-cid-j3v25qam>
+                      <img
+                        class="head"
+                        src="/skins/clym-head.webp"
+                        alt="Clym"
+                        title="Clym"
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
+                        data-astro-cid-j3v25qam
+                      />
+                    </li>
+                  </ul>
+                  <span
+                    class="event-card__go"
+                    aria-hidden="true"
+                    data-astro-cid-j3v25qam
+                    >Ansehen →</span
+                  >
+                </div></a
+              >
+            </li>
+            <li data-astro-cid-lcdefpme>
+              <a
+                class="box event-card"
+                href="/events/craftattack-14/wochenabschlusskonzert-cw43/"
+                data-tone="white"
+                data-event-date="2026-10-25"
+                data-event-time="20:00"
+                data-event-end-time="20:30"
+                data-astro-cid-j3v25qam
+                ><div class="event-card__tags" data-astro-cid-j3v25qam>
+                  <span class="tag" data-tone="amethyst" data-astro-cid-j3v25qam
+                    ><time datetime="2026-10-25" data-astro-cid-j3v25qam
+                      >So., 25. Oktober 2026</time
+                    ></span
+                  ><span class="tag" data-tone="white" data-astro-cid-j3v25qam
+                    >20:00 bis 20:30 Uhr</span
+                  ><span
+                    class="tag event-card__state"
+                    data-state="past"
+                    data-event-state
+                    data-astro-cid-j3v25qam
+                    >Vorbei</span
+                  >
+                </div>
+                <h3 class="h-3" data-astro-cid-j3v25qam="true">
+                  Wochenabschlusskonzert von Balui
+                </h3>
+                <p data-astro-cid-j3v25qam>
+                  Zum Wochenabschluss gibt es wieder ein kleines Konzert von
+                  Balui, um 20 Uhr auf der Eventbühne am Spawn.
+                </p>
+                <div class="event-card__foot" data-astro-cid-j3v25qam>
+                  <ul
+                    class="event-card__heads"
+                    aria-label="1 dabei"
+                    data-astro-cid-j3v25qam
+                  >
+                    <li data-astro-cid-j3v25qam>
+                      <img
+                        class="head"
+                        src="/skins/balui-head.webp"
+                        alt="Balui"
+                        title="Balui"
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
+                        data-astro-cid-j3v25qam
+                      />
+                    </li>
+                  </ul>
+                  <span
+                    class="event-card__go"
+                    aria-hidden="true"
+                    data-astro-cid-j3v25qam
+                    >Ansehen →</span
+                  >
+                </div></a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="block" data-tone="grass" data-astro-cid-lcdefpme>
+        <div class="wrap" data-astro-cid-lcdefpme>
+          <div class="section-head" data-astro-cid-lcdefpme>
+            <div class="stack" style="--stack: 8px" data-astro-cid-lcdefpme>
+              <h2 class="h-2" data-astro-cid-lcdefpme>Die Crew</h2>
+              <p class="lead" data-astro-cid-lcdefpme>
+                Skins sagen mehr als Logos. Hier ist ein Teil der Truppe.
+              </p>
+            </div>
+            <a
+              class="btn btn--small"
+              data-tone="white"
+              href="/teilnehmer/"
+              data-astro-cid-lcdefpme
+              >Alle 114 ansehen</a
+            >
+          </div>
+          <div
+            class="grid crew"
+            style="--min: 130px; --gap: 12px"
+            data-astro-cid-lcdefpme
+          >
+            <article
+              class="player player--compact"
+              data-player="bonjwa"
+              data-twitch="bonjwa"
+              data-astro-cid-ehcjw5az
+            >
+              <div
+                class="player__stage"
+                data-tone="pink"
+                data-astro-cid-ehcjw5az
+              >
+                <a
+                  class="player__link player__stage-link"
+                  href="/spieler/bonjwa/"
+                  aria-label="Spielerseite von bonjwa"
+                  data-astro-cid-ehcjw5az
+                ></a
+                ><img
+                  class="skin player__skin"
+                  src="/skins/bonjwa.webp"
+                  alt="Minecraft-Skin von bonjwa"
+                  width="240"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><img
+                  class="player__logo"
+                  src="/img/creators/bonjwa.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><a
+                  class="tag player__live"
+                  data-tone="twitch"
+                  data-live
+                  hidden
+                  href="https://www.twitch.tv/bonjwa"
+                  target="_blank"
+                  rel="noopener"
+                  data-astro-cid-ehcjw5az
+                  ><span class="dot dot--live" data-astro-cid-ehcjw5az></span
+                  >Live</a
+                >
+              </div>
+              <div class="player__foot" data-astro-cid-ehcjw5az>
+                <h3 class="player__name" data-astro-cid-ehcjw5az>
+                  <a
+                    class="player__link"
+                    href="/spieler/bonjwa/"
+                    data-astro-cid-ehcjw5az
+                    >bonjwa</a
+                  >
+                </h3>
+              </div>
+            </article>
+            <article
+              class="player player--compact"
+              data-player="benx"
+              data-astro-cid-ehcjw5az
+            >
+              <div
+                class="player__stage"
+                data-tone="diamond"
+                data-astro-cid-ehcjw5az
+              >
+                <a
+                  class="player__link player__stage-link"
+                  href="/spieler/benx/"
+                  aria-label="Spielerseite von Benx"
+                  data-astro-cid-ehcjw5az
+                ></a
+                ><img
+                  class="skin player__skin"
+                  src="/skins/benx.webp"
+                  alt="Minecraft-Skin von Benx"
+                  width="240"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><img
+                  class="player__logo"
+                  src="/img/creators/benx.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><a
+                  class="tag player__live"
+                  data-tone="twitch"
+                  data-live
+                  hidden
+                  target="_blank"
+                  rel="noopener"
+                  data-astro-cid-ehcjw5az
+                  ><span class="dot dot--live" data-astro-cid-ehcjw5az></span
+                  >Live</a
+                >
+              </div>
+              <div class="player__foot" data-astro-cid-ehcjw5az>
+                <h3 class="player__name" data-astro-cid-ehcjw5az>
+                  <a
+                    class="player__link"
+                    href="/spieler/benx/"
+                    data-astro-cid-ehcjw5az
+                    >Benx</a
+                  >
+                </h3>
+              </div>
+            </article>
+            <article
+              class="player player--compact"
+              data-player="clym"
+              data-twitch="clym"
+              data-astro-cid-ehcjw5az
+            >
+              <div
+                class="player__stage"
+                data-tone="diamond"
+                data-astro-cid-ehcjw5az
+              >
+                <a
+                  class="player__link player__stage-link"
+                  href="/spieler/clym/"
+                  aria-label="Spielerseite von Clym"
+                  data-astro-cid-ehcjw5az
+                ></a
+                ><img
+                  class="skin player__skin"
+                  src="/skins/clym.webp"
+                  alt="Minecraft-Skin von Clym"
+                  width="240"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><img
+                  class="player__logo"
+                  src="/img/creators/clym.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><a
+                  class="tag player__live"
+                  data-tone="twitch"
+                  data-live
+                  hidden
+                  href="https://www.twitch.tv/clym"
+                  target="_blank"
+                  rel="noopener"
+                  data-astro-cid-ehcjw5az
+                  ><span class="dot dot--live" data-astro-cid-ehcjw5az></span
+                  >Live</a
+                >
+              </div>
+              <div class="player__foot" data-astro-cid-ehcjw5az>
+                <h3 class="player__name" data-astro-cid-ehcjw5az>
+                  <a
+                    class="player__link"
+                    href="/spieler/clym/"
+                    data-astro-cid-ehcjw5az
+                    >Clym</a
+                  >
+                </h3>
+              </div>
+            </article>
+            <article
+              class="player player--compact"
+              data-player="fabo"
+              data-twitch="fabo"
+              data-astro-cid-ehcjw5az
+            >
+              <div
+                class="player__stage"
+                data-tone="grass"
+                data-astro-cid-ehcjw5az
+              >
+                <a
+                  class="player__link player__stage-link"
+                  href="/spieler/fabo/"
+                  aria-label="Spielerseite von Fabo"
+                  data-astro-cid-ehcjw5az
+                ></a
+                ><img
+                  class="skin player__skin"
+                  src="/skins/fabo.webp"
+                  alt="Minecraft-Skin von Fabo"
+                  width="240"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><img
+                  class="player__logo"
+                  src="/img/creators/fabo.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><a
+                  class="tag player__live"
+                  data-tone="twitch"
+                  data-live
+                  hidden
+                  href="https://www.twitch.tv/fabo"
+                  target="_blank"
+                  rel="noopener"
+                  data-astro-cid-ehcjw5az
+                  ><span class="dot dot--live" data-astro-cid-ehcjw5az></span
+                  >Live</a
+                >
+              </div>
+              <div class="player__foot" data-astro-cid-ehcjw5az>
+                <h3 class="player__name" data-astro-cid-ehcjw5az>
+                  <a
+                    class="player__link"
+                    href="/spieler/fabo/"
+                    data-astro-cid-ehcjw5az
+                    >Fabo</a
+                  >
+                </h3>
+              </div>
+            </article>
+            <article
+              class="player player--compact"
+              data-player="rewinside"
+              data-twitch="rewinside"
+              data-astro-cid-ehcjw5az
+            >
+              <div
+                class="player__stage"
+                data-tone="amethyst"
+                data-astro-cid-ehcjw5az
+              >
+                <a
+                  class="player__link player__stage-link"
+                  href="/spieler/rewinside/"
+                  aria-label="Spielerseite von Rewinside"
+                  data-astro-cid-ehcjw5az
+                ></a
+                ><img
+                  class="skin player__skin"
+                  src="/skins/rewinside.webp"
+                  alt="Minecraft-Skin von Rewinside"
+                  width="240"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><img
+                  class="player__logo"
+                  src="/img/creators/rewinside.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><a
+                  class="tag player__live"
+                  data-tone="twitch"
+                  data-live
+                  hidden
+                  href="https://www.twitch.tv/rewinside"
+                  target="_blank"
+                  rel="noopener"
+                  data-astro-cid-ehcjw5az
+                  ><span class="dot dot--live" data-astro-cid-ehcjw5az></span
+                  >Live</a
+                >
+              </div>
+              <div class="player__foot" data-astro-cid-ehcjw5az>
+                <h3 class="player__name" data-astro-cid-ehcjw5az>
+                  <a
+                    class="player__link"
+                    href="/spieler/rewinside/"
+                    data-astro-cid-ehcjw5az
+                    >Rewinside</a
+                  >
+                </h3>
+              </div>
+            </article>
+            <article
+              class="player player--compact"
+              data-player="logo"
+              data-twitch="logo"
+              data-astro-cid-ehcjw5az
+            >
+              <div
+                class="player__stage"
+                data-tone="gold"
+                data-astro-cid-ehcjw5az
+              >
+                <a
+                  class="player__link player__stage-link"
+                  href="/spieler/logo/"
+                  aria-label="Spielerseite von Logo"
+                  data-astro-cid-ehcjw5az
+                ></a
+                ><img
+                  class="skin player__skin"
+                  src="/skins/logo.webp"
+                  alt="Minecraft-Skin von Logo"
+                  width="240"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><img
+                  class="player__logo"
+                  src="/img/creators/logo.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><a
+                  class="tag player__live"
+                  data-tone="twitch"
+                  data-live
+                  hidden
+                  href="https://www.twitch.tv/logo"
+                  target="_blank"
+                  rel="noopener"
+                  data-astro-cid-ehcjw5az
+                  ><span class="dot dot--live" data-astro-cid-ehcjw5az></span
+                  >Live</a
+                >
+              </div>
+              <div class="player__foot" data-astro-cid-ehcjw5az>
+                <h3 class="player__name" data-astro-cid-ehcjw5az>
+                  <a
+                    class="player__link"
+                    href="/spieler/logo/"
+                    data-astro-cid-ehcjw5az
+                    >Logo</a
+                  >
+                </h3>
+              </div>
+            </article>
+            <article
+              class="player player--compact"
+              data-player="mooo"
+              data-twitch="mooo"
+              data-astro-cid-ehcjw5az
+            >
+              <div
+                class="player__stage"
+                data-tone="amethyst"
+                data-astro-cid-ehcjw5az
+              >
+                <a
+                  class="player__link player__stage-link"
+                  href="/spieler/mooo/"
+                  aria-label="Spielerseite von MOOO"
+                  data-astro-cid-ehcjw5az
+                ></a
+                ><img
+                  class="skin player__skin"
+                  src="/skins/mooo.webp"
+                  alt="Minecraft-Skin von MOOO"
+                  width="240"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><img
+                  class="player__logo"
+                  src="/img/creators/mooo.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><a
+                  class="tag player__live"
+                  data-tone="twitch"
+                  data-live
+                  hidden
+                  href="https://www.twitch.tv/mooo"
+                  target="_blank"
+                  rel="noopener"
+                  data-astro-cid-ehcjw5az
+                  ><span class="dot dot--live" data-astro-cid-ehcjw5az></span
+                  >Live</a
+                >
+              </div>
+              <div class="player__foot" data-astro-cid-ehcjw5az>
+                <h3 class="player__name" data-astro-cid-ehcjw5az>
+                  <a
+                    class="player__link"
+                    href="/spieler/mooo/"
+                    data-astro-cid-ehcjw5az
+                    >MOOO</a
+                  >
+                </h3>
+              </div>
+            </article>
+            <article
+              class="player player--compact"
+              data-player="niek"
+              data-twitch="niekbeats"
+              data-astro-cid-ehcjw5az
+            >
+              <div
+                class="player__stage"
+                data-tone="sky"
+                data-astro-cid-ehcjw5az
+              >
+                <a
+                  class="player__link player__stage-link"
+                  href="/spieler/niek/"
+                  aria-label="Spielerseite von Niek"
+                  data-astro-cid-ehcjw5az
+                ></a
+                ><img
+                  class="skin player__skin"
+                  src="/skins/niek.webp"
+                  alt="Minecraft-Skin von Niek"
+                  width="240"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><img
+                  class="player__logo"
+                  src="/img/creators/niek.webp"
+                  alt=""
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  data-astro-cid-ehcjw5az
+                /><a
+                  class="tag player__live"
+                  data-tone="twitch"
+                  data-live
+                  hidden
+                  href="https://www.twitch.tv/niekbeats"
+                  target="_blank"
+                  rel="noopener"
+                  data-astro-cid-ehcjw5az
+                  ><span class="dot dot--live" data-astro-cid-ehcjw5az></span
+                  >Live</a
+                >
+              </div>
+              <div class="player__foot" data-astro-cid-ehcjw5az>
+                <h3 class="player__name" data-astro-cid-ehcjw5az>
+                  <a
+                    class="player__link"
+                    href="/spieler/niek/"
+                    data-astro-cid-ehcjw5az
+                    >Niek</a
+                  >
+                </h3>
+              </div>
+            </article>
+          </div>
+          <script>
+            // Swap the prerendered cards for the random pick. The images are lazy, so nothing was loaded yet.
+            (function () {
+              const pick = (window.__crew || []).slice(5);
+              document.querySelectorAll(".crew .player").forEach((card, i) => {
+                const p = pick[i];
+                if (!p) return;
+                card.dataset.player = p[0];
+                card.dataset.twitch = p[2];
+                card.querySelector(".player__stage").dataset.tone = p[3];
+                const skin = card.querySelector(".player__skin");
+                skin.src = "/skins/" + p[0] + ".webp";
+                skin.alt = "Minecraft-Skin von " + p[1];
+                const logo = card.querySelector(".player__logo");
+                if (logo) logo.src = "/img/creators/" + p[0] + ".webp";
+                const live = card.querySelector(".player__live");
+                if (p[2]) live.href = "https://www.twitch.tv/" + p[2];
+                else live.removeAttribute("href");
+                card
+                  .querySelectorAll(".player__link")
+                  .forEach((a) => (a.href = "/spieler/" + p[0] + "/"));
+                card
+                  .querySelector(".player__stage-link")
+                  .setAttribute("aria-label", "Spielerseite von " + p[1]);
+                card.querySelector(".player__name .player__link").textContent =
+                  p[1];
+              });
+            })();
+          </script>
+        </div>
+      </section>
+      <section class="block" data-tone="ender" data-astro-cid-lcdefpme>
+        <div class="wrap" data-astro-cid-lcdefpme>
+          <div class="section-head" data-astro-cid-lcdefpme>
+            <div class="stack" style="--stack: 8px" data-astro-cid-lcdefpme>
+              <h2 class="h-2" data-astro-cid-lcdefpme>
+                Was geht auf dem Server?
+              </h2>
+              <p class="lead muted" id="stats-note" data-astro-cid-lcdefpme>
+                Zahlen direkt vom Server, alle paar Sekunden frisch.
+              </p>
+            </div>
+            <a
+              class="btn btn--small"
+              data-tone="gold"
+              href="/stats/"
+              data-astro-cid-lcdefpme
+              >Zu den Stats</a
+            >
+          </div>
+          <dl class="grid figures" style="--min: 200px" data-astro-cid-lcdefpme>
+            <div class="box figure" data-tone="grass" data-astro-cid-lcdefpme>
+              <dt data-astro-cid-lcdefpme>Online</dt>
+              <dd class="num" id="fig-online" data-astro-cid-lcdefpme>–</dd>
+            </div>
+            <div
+              class="box figure"
+              data-tone="amethyst"
+              data-astro-cid-lcdefpme
+            >
+              <dt data-astro-cid-lcdefpme>Live auf Twitch</dt>
+              <dd class="num" id="fig-live" data-astro-cid-lcdefpme>–</dd>
+            </div>
+            <div class="box figure" data-tone="diamond" data-astro-cid-lcdefpme>
+              <dt data-astro-cid-lcdefpme>Stunden gespielt</dt>
+              <dd class="num" id="fig-hours" data-astro-cid-lcdefpme>–</dd>
+            </div>
+            <div
+              class="box figure"
+              data-tone="redstone"
+              data-astro-cid-lcdefpme
+            >
+              <dt data-astro-cid-lcdefpme>Tode</dt>
+              <dd class="num" id="fig-deaths" data-astro-cid-lcdefpme>–</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="block" data-tone="gold" data-astro-cid-lcdefpme>
+        <div class="wrap history" data-astro-cid-lcdefpme>
+          <div class="stack" style="--stack: 16px" data-astro-cid-lcdefpme>
+            <h2 class="h-2" data-astro-cid-lcdefpme>
+              14 Staffeln zum Nachspielen
+            </h2>
+            <p class="lead" data-astro-cid-lcdefpme>
+              Von der ersten Welt 2014 bis heute. Die Maps der alten Staffeln
+              kannst du runterladen und selbst durchlaufen.
+            </p>
+            <div class="cluster" data-astro-cid-lcdefpme>
+              <a
+                class="btn"
+                data-tone="ink"
+                href="/staffeln/"
+                data-astro-cid-lcdefpme
+                >Alle Staffeln</a
+              ><a
+                class="btn"
+                data-tone="white"
+                href="/downloads/"
+                data-astro-cid-lcdefpme
+                ><svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  aria-hidden="true"
+                >
+                  <path d="M11 3h2v9h3l-4 5-4-5h3V3ZM4 19h16v2H4v-2Z"></path>
+                </svg>
+                Map-Downloads</a
+              >
+            </div>
+          </div>
+          <ul class="history__logos" aria-hidden="true" data-astro-cid-lcdefpme>
+            <li style="--tilt: -5deg" data-astro-cid-lcdefpme>
+              <img
+                src="/img/seasons/ca13.webp"
+                alt=""
+                width="160"
+                height="160"
+                loading="lazy"
+                decoding="async"
+                data-astro-cid-lcdefpme
+              />
+            </li>
+            <li style="--tilt: 4deg" data-astro-cid-lcdefpme>
+              <img
+                src="/img/seasons/ca12.webp"
+                alt=""
+                width="160"
+                height="160"
+                loading="lazy"
+                decoding="async"
+                data-astro-cid-lcdefpme
+              />
+            </li>
+            <li style="--tilt: -3deg" data-astro-cid-lcdefpme>
+              <img
+                src="/img/seasons/ca11.webp"
+                alt=""
+                width="160"
+                height="160"
+                loading="lazy"
+                decoding="async"
+                data-astro-cid-lcdefpme
+              />
+            </li>
+            <li style="--tilt: 6deg" data-astro-cid-lcdefpme>
+              <img
+                src="/img/seasons/ca10.webp"
+                alt=""
+                width="160"
+                height="160"
+                loading="lazy"
+                decoding="async"
+                data-astro-cid-lcdefpme
+              />
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer class="site-foot" data-tone="ender" data-astro-cid-hkbrpulz>
+      <div class="teeth" data-tone="grass" data-astro-cid-hkbrpulz></div>
+      <div class="wrap site-foot__in" data-astro-cid-hkbrpulz>
+        <div data-astro-cid-hkbrpulz>
+          <img
+            class="site-foot__logo"
+            src="/img/ca14-logo-320.webp"
+            alt="CraftAttack 14"
+            width="160"
+            height="170"
+            loading="lazy"
+            decoding="async"
+            data-astro-cid-hkbrpulz
+          />
+          <p class="site-foot__brand" data-astro-cid-hkbrpulz>CraftAttack</p>
+          <p class="muted" data-astro-cid-hkbrpulz>
+            Das Minecraft-Projekt, seit 2014.
+          </p>
+        </div>
+        <ul class="site-foot__nav" data-astro-cid-hkbrpulz>
+          <li data-astro-cid-hkbrpulz>
+            <a href="/teilnehmer/" data-astro-cid-hkbrpulz>Teilnehmer</a>
+          </li>
+          <li data-astro-cid-hkbrpulz>
+            <a href="/events/" data-astro-cid-hkbrpulz>Events</a>
+          </li>
+          <li data-astro-cid-hkbrpulz>
+            <a href="/clips/" data-astro-cid-hkbrpulz>Clips</a>
+          </li>
+          <li data-astro-cid-hkbrpulz>
+            <a href="/stats/" data-astro-cid-hkbrpulz>Stats</a>
+          </li>
+          <li data-astro-cid-hkbrpulz>
+            <a href="/staffeln/" data-astro-cid-hkbrpulz>Staffeln</a>
+          </li>
+          <li data-astro-cid-hkbrpulz>
+            <a href="/downloads/" data-astro-cid-hkbrpulz>Downloads</a>
+          </li>
+          <li data-astro-cid-hkbrpulz>
+            <a
+              href="https://craftattack.shop"
+              target="_blank"
+              rel="noopener"
+              data-astro-cid-hkbrpulz
+              >Merch</a
+            >
+          </li>
+          <li data-astro-cid-hkbrpulz>
+            <a href="/kontakt/" data-astro-cid-hkbrpulz>Kontakt</a>
+          </li>
+          <li data-astro-cid-hkbrpulz>
+            <a href="/impressum/" data-astro-cid-hkbrpulz>Impressum</a>
+          </li>
+        </ul>
+        <div class="site-foot__legal" data-astro-cid-hkbrpulz>
+          <p data-astro-cid-hkbrpulz>
+            Crafted with
+            <span
+              class="heart"
+              role="img"
+              aria-label="Liebe"
+              data-astro-cid-hkbrpulz
+              >♥</span
+            >
+            by chd_
+          </p>
+          <p class="muted" data-astro-cid-hkbrpulz>
+            Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft
+            genehmigt und nicht mit Mojang oder Microsoft verbunden.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw=="
+      data-cf-beacon='{"version":"2024.11.0","token":"487819321f0e4b04ac8f2815194f4c4b","r":1,"spa":2}'
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
+<script
+  type="module"
+  src="/_astro/index.astro_astro_type_script_index_0_lang.BmRfPTym.js"
+></script>

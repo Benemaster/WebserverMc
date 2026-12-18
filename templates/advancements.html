@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Advancements{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">WORLD PROGRESS</p><h1>Server <span class="text-accent">advancements</span></h1><p class="muted">Advancements recorded for your world.</p></div>
+</section>
+{% if server_advancements %}
+<section class="advancement-grid">
+  {% for advancement in server_advancements %}
+  <a class="advancement-card" href="{{ url_for('advancement', id=advancement.id) }}">
+    <span class="advancement-icon">*</span>
+    <span><strong>{{ advancement.advancement_name }}</strong><small>{{ advancement.advancement_description }}</small></span>
+    <span class="card-arrow">&gt;</span>
+  </a>
+  {% endfor %}
+</section>
+{% else %}
+<section class="panel empty-state"><span class="empty-icon">*</span><h3>No advancements recorded</h3><p>Connect or import world advancement data to see progress here.</p></section>
+{% endif %}
+{% endblock %}

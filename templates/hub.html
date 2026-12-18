@@ -1,0 +1,246 @@
+{% extends "hub_base.html" %} {% block title %}Das fünfte Jahr · 2026{% endblock
+%} {% block content %}
+<section class="hub-hero">
+  <div class="hero-grid-pattern" aria-hidden="true"></div>
+  <div class="hub-wrap hero-inner">
+    <div class="hero-copy">
+      <p class="pixel-eyebrow">DAS Fünfte JAHR</p>
+      <h1>2026.<br /><span>DAS Fünfte</span><br />JAHR.</h1>
+      <p class="hero-lead">
+        Unser Server startet am 28. Dezember 2026 ins fünfte Jahr.
+      </p>
+      <a class="pixel-button button-lava" href="{{ url_for('players') }}">
+        SPIELER ANSEHEN <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="hero-side" aria-hidden="true">
+      <span class="floating-block block-one"></span>
+      <span class="floating-block block-two"></span>
+      <span class="floating-block block-three"></span>
+      <div class="hero-monogram">MC<span>.</span></div>
+    </div>
+  </div>
+  <section class="countdown-wrap" aria-label="Countdown zum Serverstart">
+    <div
+      class="timeline-panel"
+      id="server-timeline"
+      data-timeline
+      role="region"
+      aria-label="Zeitstrahl der Server-Events"
+      aria-hidden="true"
+      inert
+    >
+      <div class="timeline-inner">
+        <div class="timeline-track">
+          <div class="timeline-rail" aria-hidden="true">
+            <span class="timeline-progress" data-timeline-progress></span>
+          </div>
+          <ol class="timeline-events" aria-label="Server-Meilensteine">
+            <li
+              class="timeline-event"
+              data-milestone
+              data-date="2026-11-20T00:00:00+01:00"
+              aria-hidden="true"
+            >
+              <span class="timeline-diamond" aria-hidden="true"></span>
+            </li>
+            <li
+              class="timeline-event"
+              data-milestone
+              data-date="2026-12-28T16:00:00+01:00"
+            >
+              <span class="timeline-diamond" aria-hidden="true"></span>
+              <span class="timeline-label">SERVERSTART</span>
+              <time data-milestone-date>28. DEZ · 16:00</time>
+            </li>
+            <li
+              class="timeline-event"
+              data-milestone
+              data-date="2026-12-29T16:00:00+01:00"
+            >
+              <span class="timeline-diamond" aria-hidden="true"></span>
+              <span class="timeline-label">NETHER-ERÖFFNUNG</span>
+              <time data-milestone-date>29. DEZ · 16:00</time>
+            </li>
+            <li
+              class="timeline-event"
+              data-milestone
+              data-date="2027-01-04T16:00:00+01:00"
+            >
+              <span class="timeline-diamond" aria-hidden="true"></span>
+              <span class="timeline-label">ENDEVENT</span>
+              <time data-milestone-date>04. JAN · 16:00</time>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="countdown-inner">
+      <div class="countdown-copy">
+        <span class="countdown-spark" aria-hidden="true">✦</span>
+        <span
+          ><strong>START zum fünften mal</strong
+          ><small>SERVERSTART · 28. DEZEMBER 2026</small></span
+        >
+      </div>
+      <div
+        class="countdown-clock"
+        data-countdown
+        data-target="2026-12-28T16:00:00+01:00"
+      >
+        <span class="countdown-unit"
+          ><strong data-days>---</strong><small>TAGE</small></span
+        >
+        <span class="countdown-separator">:</span>
+        <span class="countdown-unit"
+          ><strong data-hours>--</strong><small>STD</small></span
+        >
+        <span class="countdown-separator">:</span>
+        <span class="countdown-unit"
+          ><strong data-minutes>--</strong><small>MIN</small></span
+        >
+        <span class="countdown-separator">:</span>
+        <span class="countdown-unit"
+          ><strong data-seconds>--</strong><small>SEK</small></span
+        >
+      </div>
+      <button
+        class="timeline-trigger"
+        type="button"
+        data-timeline-toggle
+        aria-controls="server-timeline"
+        aria-expanded="false"
+      >
+        ZEITSTRAHL <span aria-hidden="true">◆</span>
+      </button>
+    </div>
+  </section>
+  <div class="grass-edge" aria-hidden="true"></div>
+</section>
+
+<section class="hub-wrap overview-section">
+  <div class="section-title-row">
+    <div>
+      <h2>SERVER-STATISTIKEN</h2>
+    </div>
+  </div>
+  <dl class="overview-grid">
+    <div class="stat-tile tone-grass">
+      <dt>SPIELER</dt>
+      <dd>{{ "{:,}".format(dashboard.player_count) }}</dd>
+      <span class="tile-symbol" aria-hidden="true">♟</span>
+    </div>
+    <div class="stat-tile tone-amethyst">
+      <dt>SPIELZEIT</dt>
+      <dd>{{ "{:,}".format(dashboard.playtime_hours) }}<small> h</small></dd>
+      <span class="tile-symbol" aria-hidden="true">◷</span>
+    </div>
+    <div class="stat-tile tone-lava">
+      <dt>KILLS</dt>
+      <dd>{{ "{:,}".format(dashboard.kills) }}</dd>
+      <span class="tile-symbol" aria-hidden="true">⚔</span>
+    </div>
+    <div class="stat-tile tone-diamond">
+      <dt>TODE</dt>
+      <dd>{{ "{:,}".format(dashboard.deaths) }}</dd>
+      <span class="tile-symbol" aria-hidden="true">✚</span>
+    </div>
+  </dl>
+</section>
+
+<section class="archive-section" id="welten">
+  <div class="hub-wrap">
+    <div class="section-title-row">
+      <div>
+        <h2>FRÜHERE WELTEN</h2>
+      </div>
+    </div>
+    <p class="archive-intro">Hier kannst du frühere Welten herunterladen.</p>
+    <div class="edition-grid">
+      {% for edition in editions %}
+      <article
+        class="edition-card{% if edition.map_status == 'lost' %} edition-lost{% endif %}"
+      >
+        <div class="edition-card-head">
+          <span class="edition-year">{{ edition.year }}</span>
+          <span class="edition-number">{{ edition.edition }}</span>
+        </div>
+        {% if edition.map_available %}
+        <span class="map-status status-ready">WELT VERFÜGBAR</span>
+        <a
+          class="pixel-button button-lava map-download"
+          href="{{ url_for('download_map', year=edition.year) }}"
+        >
+          WELT HERUNTERLADEN <span aria-hidden="true">↓</span>
+        </a>
+        {% elif edition.map_status == 'lost' %}
+        <span class="map-status status-lost">WELT NICHT VERFÜGBAR</span>
+        {% else %}
+        <span class="map-status status-pending">DOWNLOAD FOLGT</span>
+        {% endif %}
+        {% if edition.participants %}
+        <details class="participants">
+          <summary>SPIELER ANZEIGEN ({{ edition.participants|length }})</summary>
+          <ul>
+            {% for participant in edition.participants %}
+            <li>{{ participant }}</li>
+            {% endfor %}
+          </ul>
+        </details>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="leaderboard-section">
+  <div class="hub-wrap">
+    <div class="section-title-row">
+      <div>
+        <h2>RANGLISTE</h2>
+      </div>
+      <a class="pixel-button button-paper" href="{{ url_for('players') }}">
+        ALLE SPIELER <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    {% if dashboard.leaderboard %}
+    <ol class="leaderboard">
+      {% for player in dashboard.leaderboard %}
+      <li class="leader-row">
+        <span class="rank-number">{{ "%02d"|format(loop.index) }}</span>
+        <span class="player-avatar" aria-hidden="true"
+          >{{ player.username[:1]|upper }}</span
+        >
+        <a
+          class="leader-name"
+          href="{{ url_for('player', username=player.username) }}"
+          >{{ player.username }}</a
+        >
+        <span class="leader-stat"
+          ><strong>{{ "{:,}".format(player.playtime_seconds // 3600) }}</strong
+          ><small>STUNDEN</small></span
+        >
+        <span class="leader-stat leader-kills"
+          ><strong>{{ "{:,}".format(player.kills) }}</strong
+          ><small>KILLS</small></span
+        >
+        <a
+          class="leader-arrow"
+          href="{{ url_for('player', username=player.username) }}"
+          aria-label="Profil von {{ player.username }}"
+          >→</a
+        >
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <div class="empty-board">
+      <span class="empty-board-icon" aria-hidden="true">+</span>
+      <h3>Das Abenteuer wartet.</h3>
+      <p>Noch keine Spielerdaten vorhanden.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

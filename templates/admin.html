@@ -1,0 +1,158 @@
+{% extends "hub_base.html" %}
+{% block title %}Server-Admin{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-heading">
+    <div>
+      <p class="admin-eyebrow">SERVERVERWALTUNG</p>
+      <h1>Übersicht</h1>
+      <p class="admin-description">Status und Ressourcen des Webserver-Hosts.</p>
+    </div>
+    <span class="admin-status{% if minecraft.online %} admin-status-online{% endif %}">
+      {% if minecraft.online %}Minecraft-Server online{% else %}Minecraft-Server offline{% endif %}
+    </span>
+  </div>
+
+  {% if action_message %}
+  <div class="admin-notice admin-notice-success" role="status">{{ action_message }}</div>
+  {% endif %}
+  {% if action_error %}
+  <div class="admin-notice admin-notice-error" role="alert">{{ action_error }}</div>
+  {% endif %}
+  {% if minecraft.error %}
+  <div class="admin-notice admin-notice-error" role="alert">{{ minecraft.error }}</div>
+  {% endif %}
+  {% if not minecraft.rcon_configured %}
+  <div class="admin-notice">
+    <strong>RCON ist noch nicht eingerichtet.</strong>
+    <span>Die Konsole und Serveraktionen bleiben gesperrt, bis RCON mit einem starken Passwort aktiviert und als Umgebungsvariable MC_RCON_PASSWORD konfiguriert wurde.</span>
+  </div>
+  {% elif not minecraft.start_configured %}
+  <div class="admin-notice">
+    <strong>Start und Neustart sind noch nicht eingerichtet.</strong>
+    <span>Setze MC_SERVER_DIR und MC_SERVER_JAR auf dem Server. Die Konsole ist unabhängig davon verfügbar.</span>
+  </div>
+  {% endif %}
+  {% if not minecraft.console_agent_configured %}
+  <div class="admin-notice">
+    <strong>RDP-Konsolenhelfer ist nicht eingerichtet.</strong>
+    <span>Starte start_minecraft_console_agent.bat im angemeldeten RDP-Konto und konfiguriere MC_CONSOLE_AGENT_TOKEN in der Website-Umgebung.</span>
+  </div>
+  {% endif %}
+
+  <section class="admin-panel">
+    <div class="admin-panel-heading">
+      <div>
+        <p class="admin-eyebrow">SERVERSTEUERUNG</p>
+        <h2>Minecraft Java</h2>
+      </div>
+      <span class="admin-tag{% if minecraft.online %} admin-tag-active{% endif %}">
+        {% if minecraft.online %}ONLINE{% else %}OFFLINE{% endif %}
+      </span>
+    </div>
+    <div class="admin-server-actions">
+      <form action="{{ url_for('admin_server_action', action='start') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token', '') }}" />
+        <button class="admin-button-secondary" type="submit"
+          {% if not minecraft.start_configured or not minecraft.rcon_configured or not minecraft.console_agent_configured or minecraft.online %}disabled{% endif %}>
+          Server starten
+        </button>
+      </form>
+      <form action="{{ url_for('admin_server_action', action='restart') }}" method="post"
+        onsubmit="return confirm('Minecraft-Server wirklich neu starten? Aktive Spieler werden getrennt.');">
+        <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token', '') }}" />
+        <button class="admin-button-primary" type="submit"
+          {% if not minecraft.start_configured or not minecraft.rcon_configured or not minecraft.console_agent_configured %}disabled{% endif %}>
+          Server neu starten
+        </button>
+      </form>
+    </div>
+    <p class="admin-help">Der Neustart sendet zuerst den RCON-Befehl „stop“, wartet bis zu 60 Sekunden und startet danach die konfigurierte Server-JAR neu.</p>
+  </section>
+
+  <section class="admin-panel">
+    <div class="admin-panel-heading">
+      <div>
+        <p class="admin-eyebrow">LIVE-LOG</p>
+        <h2>Serverausgabe</h2>
+      </div>
+      <span class="admin-log-status" data-minecraft-log-status>Wird geladen</span>
+    </div>
+    <pre class="admin-live-log" data-minecraft-log role="log" aria-live="off">Minecraft-Log wird geladen...</pre>
+    <p class="admin-help">Aktualisiert alle zwei Sekunden aus logs/latest.log. Unter Windows erscheint beim Web-Start zusätzlich ein eigenes Konsolenfenster auf dem Serverdesktop.</p>
+  </section>
+
+  <section class="admin-panel">
+    <div class="admin-panel-heading">
+      <div>
+        <p class="admin-eyebrow">RCON</p>
+        <h2>Serverkonsole</h2>
+      </div>
+      <span class="admin-tag{% if minecraft.rcon_configured %} admin-tag-active{% endif %}">
+        {% if minecraft.rcon_configured %}KONFIGURIERT{% else %}DEAKTIVIERT{% endif %}
+      </span>
+    </div>
+    {% if console_output is defined %}
+    <div class="admin-console-output">
+      <span class="admin-label">» {{ console_command }}</span>
+      <pre>{{ console_output }}</pre>
+    </div>
+    {% endif %}
+    <form class="admin-console-form" action="{{ url_for('admin_console') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token', '') }}" />
+      <label for="console-command">Minecraft-Konsolenbefehl</label>
+      <div class="admin-console-input">
+        <input id="console-command" name="command" type="text" maxlength="512"
+          placeholder="z. B. list" autocomplete="off" required
+          {% if not minecraft.rcon_configured %}disabled{% endif %} />
+        <button class="admin-button-primary" type="submit"
+          {% if not minecraft.rcon_configured %}disabled{% endif %}>Senden</button>
+      </div>
+      <p class="admin-help">Befehle werden direkt über RCON an Minecraft gesendet. Nur vertrauenswürdige Administratoren sollten Zugriff erhalten.</p>
+    </form>
+  </section>
+
+  <section class="admin-metrics" aria-label="Host-Ressourcen">
+    <article class="admin-card">
+      <span class="admin-label">PROZESSOR</span>
+      <strong data-metric="cpu_usage">{{ "%.0f"|format(metrics.cpu_usage) }}<small>%</small></strong>
+      <span class="admin-foot">Auslastung des Hosts</span>
+    </article>
+    <article class="admin-card">
+      <span class="admin-label">ARBEITSSPEICHER</span>
+      <strong data-metric="ram_usage">{{ "%.0f"|format(metrics.ram_usage) }}<small>%</small></strong>
+      <span class="admin-foot">Belegter Systemspeicher</span>
+    </article>
+    <article class="admin-card">
+      <span class="admin-label">LAUFWERK</span>
+      <strong data-metric="disk_usage">{{ "%.0f"|format(metrics.disk_usage) }}<small>%</small></strong>
+      <span class="admin-foot">Belegter Speicherplatz</span>
+    </article>
+  </section>
+
+  <section class="admin-panel">
+    <div class="admin-panel-heading">
+      <div>
+        <p class="admin-eyebrow">INTEGRATIONEN</p>
+        <h2>Verbindungsstatus</h2>
+      </div>
+      <a class="admin-link" href="{{ url_for('stats') }}">Details ansehen</a>
+    </div>
+    <div class="admin-integration">
+      <span class="admin-index">01</span>
+      <span><strong>Spielerdaten</strong><small>Warten auf eine Datenquelle</small></span>
+      <span class="admin-tag">NICHT VERBUNDEN</span>
+    </div>
+    <div class="admin-integration">
+      <span class="admin-index">02</span>
+      <span><strong>Minecraft-Steuerung</strong><small>RCON und Serverprozess-Steuerung</small></span>
+      <span class="admin-tag{% if minecraft.rcon_configured %} admin-tag-active{% endif %}">{% if minecraft.rcon_configured %}KONFIGURIERT{% else %}DEAKTIVIERT{% endif %}</span>
+    </div>
+    <div class="admin-integration">
+      <span class="admin-index">03</span>
+      <span><strong>Host-Monitoring</strong><small>Aktualisiert automatisch alle 15 Sekunden</small></span>
+      <span class="admin-tag admin-tag-active">AKTIV</span>
+    </div>
+  </section>
+</section>
+{% endblock %}

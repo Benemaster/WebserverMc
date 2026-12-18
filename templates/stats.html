@@ -1,0 +1,44 @@
+{% extends "hub_base.html" %}
+{% block title %}Host-Monitoring{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-heading">
+    <div>
+      <p class="admin-eyebrow">MONITORING</p>
+      <h1>Host-Ressourcen</h1>
+      <p class="admin-description">Live-Auslastung des Systems, auf dem diese Website läuft.</p>
+    </div>
+    <a class="admin-link" href="{{ url_for('admin') }}">Zur Übersicht</a>
+  </div>
+
+  <section class="admin-metrics" aria-label="Host-Ressourcen">
+    <article class="admin-card">
+      <span class="admin-label">PROZESSOR</span>
+      <strong data-metric="cpu_usage">{{ "%.0f"|format(metrics.cpu_usage) }}<small>%</small></strong>
+      <span class="admin-foot">Auslastung</span>
+    </article>
+    <article class="admin-card">
+      <span class="admin-label">ARBEITSSPEICHER</span>
+      <strong data-metric="ram_usage">{{ "%.0f"|format(metrics.ram_usage) }}<small>%</small></strong>
+      <span class="admin-foot">Belegt</span>
+    </article>
+    <article class="admin-card">
+      <span class="admin-label">LAUFWERK</span>
+      <strong data-metric="disk_usage">{{ "%.0f"|format(metrics.disk_usage) }}<small>%</small></strong>
+      <span class="admin-foot">Belegt</span>
+    </article>
+  </section>
+
+  <section class="admin-panel admin-uptime">
+    <div>
+      <p class="admin-eyebrow">HOST-LAUFZEIT</p>
+      <h2 data-uptime>{{ metrics.host_uptime }} Sekunden</h2>
+      <p class="admin-description">Laufzeit des Website-Hosts, nicht des Minecraft-Servers.</p>
+    </div>
+    <form action="{{ url_for('refresh') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token', '') }}" />
+      <button class="admin-button-secondary" type="submit">Momentaufnahme speichern</button>
+    </form>
+  </section>
+</section>
+{% endblock %}

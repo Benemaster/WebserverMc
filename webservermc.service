@@ -1,0 +1,15 @@
+[Unit]
+Description=WebserverMc Flask website
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/webservermc
+EnvironmentFile=/srv/webservermc/.env
+ExecStart=/srv/webservermc/.venv/bin/python -m waitress --listen=127.0.0.1:8000 wsgi:app
+Restart=on-failure
+User=webservermc
+Group=webservermc
+
+[Install]
+WantedBy=multi-user.target

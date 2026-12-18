@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11100f" />
+    <meta
+      name="description"
+      content="Ein Ort zum Erinnern an CubeBlade und die gemeinsame Zeit in Minecraft."
+    />
+    <title>
+      {% block title %}CubeBlade Ein Denkmal aus Blöcken oder so{% endblock %}
+    </title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand memorial-brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">C</span>
+        <span>CUBEBLADE<span class="brand-accent">.DE</span></span>
+      </a>
+      <nav class="navigation memorial-navigation" aria-label="Hauptnavigation">
+        <a href="{{ url_for('index') }}#geschichte">Die Erinnerung</a>
+        <a href="{{ url_for('index') }}#vermaechtnis">Vermächtnis</a>
+      </nav>
+      <a class="navigation-admin" href="{{ url_for('admin') }}"
+        >Serverbereich <span aria-hidden="true">↗</span></a
+      >
+    </header>
+    <main
+      class="page-shell{% if request.endpoint == 'index' %} memorial-shell{% endif %}"
+    >
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer memorial-footer">
+      <a class="footer-home" href="{{ url_for('index') }}">CUBEBLADE.DE</a>
+    </footer>
+  </body>
+</html>

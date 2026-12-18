@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="theme-color"
+      content="{% if request.endpoint in ['admin', 'admin_login', 'stats'] %}#f4f6f4{% else %}#fff6e0{% endif %}"
+    />
+    <meta
+      name="description"
+      content="Spieler-Statistiken, Ranglisten und Profile aus dem Minecraft-Serverprojekt."
+    />
+    <title>{% block title %}Spieler-Hub{% endblock %} · Minecraft Server</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='hub.css') }}" />
+    {% if request.endpoint in ["admin", "admin_login", "stats"] %}
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='admin.css') }}"
+    />
+    {% endif %}
+    <script src="{{ url_for('static', filename='hub.js') }}" defer></script>
+    {% if request.endpoint in ["admin", "stats"] %}
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+    {% endif %}
+    {% if request.endpoint == "admin" %}
+    <script src="{{ url_for('static', filename='admin.js') }}" defer></script>
+    {% endif %}
+  </head>
+  <body>
+    <header class="hub-header">
+      <a class="hub-brand" href="{{ url_for('hub') }}">
+        <span class="brand-cube" aria-hidden="true">M</span>
+        <span>MINECRAFT <i>SERVER</i></span>
+      </a>
+      <nav class="hub-nav" aria-label="Hauptnavigation">
+        <a href="{{ url_for('hub') }}">Übersicht</a>
+        <a href="{{ url_for('players') }}">Alle Spieler</a>
+        <a href="{{ url_for('hub') }}#welten">Map-Archiv</a>
+        <a href="{{ url_for('setup') }}">Client-Setup</a>
+      </nav>
+      {% if session.get("admin_authenticated") %}
+      <form
+        class="admin-session"
+        action="{{ url_for('admin_logout') }}"
+        method="post"
+      >
+        <input
+          type="hidden"
+          name="csrf_token"
+          value="{{ session.get('csrf_token', '') }}"
+        />
+        <button type="submit">Abmelden</button>
+      </form>
+      {% endif %}
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer class="hub-footer">
+      <div class="hub-wrap hub-footer-inner">
+        <div class="hub-footer-brand">
+          <a class="hub-brand" href="{{ url_for('hub') }}">
+            <span class="brand-cube" aria-hidden="true">M</span>
+            <span>MINECRAFT <i>SERVER</i></span>
+          </a>
+          <p>Statistiken, Ranglisten und frühere Welten auf einen Blick.</p>
+        </div>
+        <nav class="hub-footer-nav" aria-label="Footer-Navigation">
+          <a href="{{ url_for('hub') }}">Startseite</a>
+          <a href="{{ url_for('players') }}">Alle Spieler</a>
+          <a href="{{ url_for('hub') }}#welten">Map-Archiv</a>
+          <a href="{{ url_for('setup') }}">Client-Setup</a>
+        </nav>
+        <div class="hub-footer-meta">
+          <p>© {{ current_year }} CubeBlade. Alle Rechte vorbehalten.</p>
+          <p>Unabhängiges Community-Projekt.</p>
+          <p>Minecraft ist eine Marke von Mojang Studios.</p>
+          <p>
+            Nicht von Mojang oder Microsoft genehmigt<br />und nicht mit Mojang
+            oder Microsoft verbunden.
+          </p>
+          <p>
+            inspierd by <a href="https://craftattack.one">craftattack.one</a>
+          </p>
+          <p>crafted with love❤️ and good AI by Bene</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

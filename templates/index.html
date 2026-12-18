@@ -1,0 +1,78 @@
+{% extends "base.html" %} {% block title %}CubeBlade — Was wäre noch
+entstanden?{% endblock %} {% block content %}
+<div class="memorial-page">
+  <section class="memorial-hero" aria-labelledby="memorial-title">
+    <div class="hero-copy">
+      <p class="memorial-kicker">
+        <span class="kicker-line"></span> EIN OFFENES KAPITEL
+      </p>
+      <h1 id="memorial-title">Was wäre noch<br />entstanden<span>?</span></h1>
+      <p class="hero-intro">
+        Irgendwann wurde es still um CubeBlade. Warum er verschwunden ist,
+        wissen wir nicht. Aber die Frage bleibt: Welche Geschichten hätte er
+        noch erzählen können?
+      </p>
+      <a class="memorial-cta" href="#geschichte">
+        <span>Das offene Kapitel entdecken</span>
+        <span class="cta-arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
+
+    <div class="portrait-stage" aria-label="CubeBlades Minecraft-Avatar">
+      <div class="portrait-orbit orbit-outer"></div>
+      <div class="portrait-orbit orbit-inner"></div>
+      <div class="portrait-frame">
+        <img
+          class="avatar-portrait"
+          src="{{ url_for('static', filename='cubeblade-avatar.png') }}"
+          alt="CubeBlades Minecraft-Avatar mit goldener Rüstung und einem goldenen Apfel"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+
+    <a
+      class="scroll-cue"
+      href="#geschichte"
+      aria-label="Nach unten zum offenen Kapitel"
+    >
+      <span></span>
+    </a>
+  </section>
+
+  <section
+    class="memory-section"
+    id="geschichte"
+    aria-labelledby="memory-title"
+  >
+    <div class="section-marker">
+      <span>01</span><span class="marker-rule"></span><span>DIE STILLE</span>
+    </div>
+    <div class="memory-copy">
+      <p class="memorial-kicker">EIN PLATZ FÜR FRAGEN</p>
+      <h2 id="memory-title">Das Kapitel,<br />das <em>offen blieb.</em></h2>
+      <p>
+        Die Fortsetzung blieb aus. Warum, wissen wir nicht; diese Seite lässt
+        die Frage offen.
+      </p>
+    </div>
+  </section>
+
+  <section
+    class="legacy-section"
+    id="vermaechtnis"
+    aria-labelledby="legacy-title"
+  >
+    <div class="section-marker">
+      <span>02</span><span class="marker-rule"></span><span>WAS BLEIBT</span>
+    </div>
+    <h2 id="legacy-title">Manche Geschichten<br /><em>bleiben offen.</em></h2>
+    <p class="legacy-copy">
+      Diese Seite lässt Raum für das, was hätte sein können.
+    </p>
+    <a class="back-to-top" href="#memorial-title"
+      >ZURÜCK ZUM ANFANG <span aria-hidden="true">↑</span></a
+    >
+  </section>
+</div>
+{% endblock %}

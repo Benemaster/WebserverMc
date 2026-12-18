@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Players{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">COMMUNITY</p><h1>Player <span class="text-accent">directory</span></h1><p class="muted">Stats and activity for players in your world.</p></div>
+  <span class="count-badge">{{ players|length }} players</span>
+</section>
+<section class="panel">
+  {% if players %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>PLAYER</th><th>PLAYTIME</th><th>KILLS</th><th>DEATHS</th><th>BLOCKS PLACED</th><th>BLOCKS BROKEN</th><th>LAST SEEN</th></tr></thead>
+    <tbody>{% for player in players %}
+      <tr>
+        <td><a class="player-link" href="{{ url_for('player', username=player.username) }}">{{ player.username }}</a></td>
+        <td>{{ player.playtime_seconds // 3600 }}h {{ "%02d"|format((player.playtime_seconds % 3600) // 60) }}m</td>
+        <td>{{ player.kills }}</td><td>{{ player.deaths }}</td><td>{{ player.blocks_placed }}</td><td>{{ player.blocks_broken }}</td>
+        <td>{% if player.last_seen %}{{ player.last_seen.strftime("%b %d, %Y") }}{% else %}<span class="muted">Unknown</span>{% endif %}</td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}
+  <div class="empty-state"><span class="empty-icon">+</span><h3>Your player list is waiting</h3><p>No player data has been added yet. Choose a server data source from the admin dashboard to get started.</p><a class="button button-secondary" href="{{ url_for('admin') }}">Open admin dashboard</a></div>
+  {% endif %}
+</section>
+{% endblock %}

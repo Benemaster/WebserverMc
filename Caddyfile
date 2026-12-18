@@ -1,0 +1,8 @@
+cubeblade.de {
+    redir https://www.cubeblade.de{uri} permanent
+}
+
+www.cubeblade.de, hub.cubeblade.de {
+    reverse_proxy 127.0.0.1:8000
+}
+

@@ -1,0 +1,47 @@
+[
+  {
+    "year": 2022,
+    "edition": "Runde 01",
+    "map_file": "minecraft-server-2022.zip",
+    "map_status": "lost",
+    "participants": []
+  },
+  {
+    "year": 2023,
+    "edition": "Runde 02",
+    "map_file": "minecraft-server-2023.zip",
+    "map_status": "lost",
+    "participants": []
+  },
+  {
+    "year": 2024,
+    "edition": "Runde 03",
+    "map_file": "minecraft-server-2024.zip",
+    "map_status": "upload",
+    "participants": []
+  },
+  {
+    "year": 2025,
+    "edition": "Runde 04",
+    "map_file": "minecraft-server-2025.zip",
+    "map_status": "upload",
+    "participants": [ 
+      "bra1nspl1t",
+      "Colin1002",
+      "HennenBauer",
+      "xJunes",
+      "gretabst",
+      "Flex3000",
+      "Cahz",
+      "Steini2607",
+      "BendieBohne",
+      "Ninja_Ente133",
+      "MrMagic2008",
+      "Paavo05",
+      "snowstar07",
+      "Zutastro",
+      "Blodblumm",
+      "LukiL"
+    ]
+  }
+]

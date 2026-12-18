@@ -1,0 +1,65 @@
+{% extends "hub_base.html" %}
+{% block title %}Alle Spieler{% endblock %}
+{% block content %}
+<section class="subpage-hero">
+  <div class="hub-wrap">
+    <h1>ALLE <span>SPIELER.</span></h1>
+  </div>
+  <div class="grass-edge" aria-hidden="true"></div>
+</section>
+
+<section class="hub-wrap directory-section">
+  <div class="section-title-row directory-title">
+    <div>
+      <h2>{{ "{:,}".format(players|length) }} PROFILE</h2>
+    </div>
+  </div>
+  <form class="directory-filters" action="{{ url_for('players') }}" method="get">
+    <label class="search-field">
+      <span aria-hidden="true">⌕</span>
+      <span class="sr-only">Spielername suchen</span>
+      <input type="search" name="q" value="{{ search }}" placeholder="Spielernamen suchen ..." maxlength="32" />
+    </label>
+    <label class="sort-field">
+      <span class="sr-only">Rangliste sortieren</span>
+      <select name="sort">
+        <option value="playtime" {% if sort == "playtime" %}selected{% endif %}>Meiste Spielzeit</option>
+        <option value="kills" {% if sort == "kills" %}selected{% endif %}>Meiste Kills</option>
+        <option value="deaths" {% if sort == "deaths" %}selected{% endif %}>Meiste Tode</option>
+        <option value="blocks" {% if sort == "blocks" %}selected{% endif %}>Meiste Blöcke</option>
+      </select>
+    </label>
+    <button class="pixel-button button-gold" type="submit">ANZEIGEN <span aria-hidden="true">→</span></button>
+  </form>
+
+  {% if players %}
+  <div class="table-frame">
+    <table class="player-table">
+      <thead>
+        <tr><th>RANG</th><th>SPIELER</th><th>SPIELZEIT</th><th>KILLS</th><th>TODE</th><th>BLÖCKE ABGEBAUT</th><th>ZULETZT GESEHEN</th></tr>
+      </thead>
+      <tbody>
+        {% for player in players %}
+        <tr>
+          <td class="table-rank">{{ "%02d"|format(loop.index) }}</td>
+          <td><a class="table-player" href="{{ url_for('player', username=player.username) }}"><span class="mini-avatar" aria-hidden="true">{{ player.username[:1]|upper }}</span>{{ player.username }}</a></td>
+          <td>{{ player.playtime_seconds // 3600 }} h {{ "%02d"|format((player.playtime_seconds % 3600) // 60) }} min</td>
+          <td>{{ "{:,}".format(player.kills) }}</td>
+          <td>{{ "{:,}".format(player.deaths) }}</td>
+          <td>{{ "{:,}".format(player.blocks_broken) }}</td>
+          <td>{% if player.last_seen %}{{ player.last_seen.strftime("%d.%m.%Y") }}{% else %}<span class="table-muted">Keine Angabe</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-board directory-empty">
+    <span class="empty-board-icon" aria-hidden="true">?</span>
+    <h3>{% if search %}Kein Treffer für „{{ search }}“{% else %}Noch ist die Liste leer.{% endif %}</h3>
+    <p>{% if search %}Versuche einen anderen Spielernamen.{% else %}Spielerprofile erscheinen hier, sobald Daten importiert wurden.{% endif %}</p>
+    {% if search %}<a class="pixel-button button-paper" href="{{ url_for('players') }}">ALLE SPIELER ANZEIGEN</a>{% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

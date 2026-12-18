@@ -1,0 +1,44 @@
+{% extends "hub_base.html" %}
+{% block title %}{{ player.username }}{% endblock %}
+{% block content %}
+<section class="subpage-hero profile-hero">
+  <div class="hub-wrap profile-hero-inner">
+    <div class="profile-heading">
+      <span class="profile-avatar" aria-hidden="true">{{ player.username[:1]|upper }}</span>
+      <div>
+        <h1>{{ player.username }}</h1>
+        <p>RANG {{ rank }}</p>
+      </div>
+    </div>
+    <a class="pixel-button button-paper" href="{{ url_for('players') }}">← ZUR SPIELERLISTE</a>
+  </div>
+  <div class="grass-edge" aria-hidden="true"></div>
+</section>
+
+<section class="hub-wrap directory-section">
+  <div class="section-title-row">
+    <div><h2>STATISTIKEN</h2></div>
+  </div>
+  <dl class="profile-stats">
+    <div class="stat-tile tone-diamond">
+      <dt>SPIELZEIT</dt>
+      <dd>{{ player.playtime_seconds // 3600 }}<small> h</small></dd>
+    </div>
+    <div class="stat-tile tone-lava">
+      <dt>KILLS</dt><dd>{{ "{:,}".format(player.kills) }}</dd>
+    </div>
+    <div class="stat-tile tone-amethyst">
+      <dt>TODE</dt><dd>{{ "{:,}".format(player.deaths) }}</dd>
+    </div>
+    <div class="stat-tile tone-grass">
+      <dt>BLÖCKE GEBAUT</dt><dd>{{ "{:,}".format(player.blocks_placed) }}</dd>
+    </div>
+    <div class="stat-tile tone-gold">
+      <dt>BLÖCKE ABGEBAUT</dt><dd>{{ "{:,}".format(player.blocks_broken) }}</dd>
+    </div>
+  </dl>
+  {% if player.last_seen %}
+  <p class="profile-last-seen">Zuletzt gesehen: {{ player.last_seen.strftime("%d.%m.%Y") }}</p>
+  {% endif %}
+</section>
+{% endblock %}

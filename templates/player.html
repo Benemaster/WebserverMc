@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ player.username }}{% endblock %}
+{% block content %}
+<p class="eyebrow"><a class="text-link" href="{{ url_for('players') }}">PLAYERS</a> / PROFILE</p>
+<section class="page-heading profile-heading">
+  <div><p class="eyebrow">PLAYER PROFILE</p><h1>{{ player.username }}</h1><p class="muted">{% if player.uuid %}{{ player.uuid }}{% else %}UUID not available{% endif %}</p></div>
+  <span class="count-badge">{% if player.last_seen %}Last seen {{ player.last_seen.strftime("%b %d, %Y") }}{% else %}Activity unknown{% endif %}</span>
+</section>
+<section class="metric-grid">
+  <article class="metric-card"><span class="metric-label">PLAYTIME</span><strong>{{ player.playtime_seconds // 3600 }}<small>h</small></strong><span class="metric-foot">{{ (player.playtime_seconds % 3600) // 60 }} minutes</span></article>
+  <article class="metric-card"><span class="metric-label">KILLS</span><strong>{{ player.kills }}</strong><span class="metric-foot">Recorded player kills</span></article>
+  <article class="metric-card"><span class="metric-label">DEATHS</span><strong>{{ player.deaths }}</strong><span class="metric-foot">Recorded deaths</span></article>
+</section>
+<section class="metric-grid two-metrics">
+  <article class="metric-card"><span class="metric-label">BLOCKS PLACED</span><strong>{{ player.blocks_placed }}</strong></article>
+  <article class="metric-card"><span class="metric-label">BLOCKS BROKEN</span><strong>{{ player.blocks_broken }}</strong></article>
+</section>
+{% endblock %}
