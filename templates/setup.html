@@ -1,38 +1,124 @@
 {% extends "hub_base.html" %}
-{% block title %}Client-Modpacks{% endblock %}
+{% block title %}Client-Setup{% endblock %}
 {% block content %}
 <section class="subpage-hero">
   <div class="hub-wrap">
-    <h1>CLIENT <span>MODPACKS.</span></h1>
-    <p>MINECRAFT JAVA 26.3</p>
+    <h1>CLIENT <span>SETUP.</span></h1>
+    <p>Beitreten mit Java oder Bedrock.</p>
   </div>
   <div class="grass-edge" aria-hidden="true"></div>
 </section>
 
-<section class="hub-wrap setup-section">
+<section class="hub-wrap join-guide" aria-labelledby="join-guide-title">
+  <header class="guide-heading">
+    <h2 id="join-guide-title">SO KOMMST DU AUF DEN SERVER</h2>
+    <p>Wähle deine Edition.</p>
+  </header>
+
+  <section class="edition-guide" aria-labelledby="bedrock-guide-title">
+    <div class="edition-heading">
+      <h2 id="bedrock-guide-title">BEDROCK</h2>
+      <p>Minecraft for Windows</p>
+    </div>
+    <ol class="guide-steps">
+      <li>
+        <div class="guide-step-copy">
+          <span class="guide-step-label">Schritt 1</span>
+          <h3>Server hinzufügen</h3>
+          <p><strong>Spielen</strong> &gt; <strong>Server</strong> &gt; <strong>Server hinzufügen</strong>.</p>
+        </div>
+        <figure class="guide-step-figure">
+          <img
+            src="{{ url_for('static', filename='Minecraft for Windows 22.12.2026 21_01_24.png') }}"
+            alt="Minecraft Bedrock: Server-Tab mit der Schaltfläche Server hinzufügen"
+            loading="lazy"
+          />
+          <figcaption>Server hinzufügen</figcaption>
+        </figure>
+      </li>
+      <li>
+        <div class="guide-step-copy">
+          <span class="guide-step-label">Schritt 2</span>
+          <h3>Mit Microsoft anmelden</h3>
+          <p><strong>Mit einem Microsoft-Konto einloggen.</strong> Das Konto benötigt Minecraft Java Edition.</p>
+        </div>
+        <figure class="guide-step-figure">
+          <img
+            src="{{ url_for('static', filename='Minecraft for Windows 22.12.2026 21_38_45.png') }}"
+            alt="Minecraft Bedrock fragt nach einem Microsoft-Konto mit Java Edition"
+            loading="lazy"
+          />
+          <figcaption>Microsoft-Anmeldung</figcaption>
+        </figure>
+      </li>
+      <li>
+        <div class="guide-step-copy">
+          <span class="guide-step-label">Schritt 3</span>
+          <h3>Anmeldung bestätigen</h3>
+          <p>Auf <strong>microsoft.com/link</strong> den aktuellen Code aus dem Spiel eingeben. Code nicht teilen.</p>
+        </div>
+        <figure class="guide-step-figure">
+          <img
+            src="{{ url_for('static', filename='Minecraft for Windows 22.12.2026 21_39_01.png') }}"
+            alt="Minecraft zeigt die Anmeldung über microsoft.com/link; der einmalige Code ist aus Sicherheitsgründen ausgeblendet"
+            loading="lazy"
+          />
+          <figcaption>Code im Spiel eingeben</figcaption>
+        </figure>
+      </li>
+      <li>
+        <div class="guide-step-copy">
+          <span class="guide-step-label">Schritt 4</span>
+          <h3>Serverdaten eintragen</h3>
+          <p>Adresse und Port eintragen:</p>
+          <dl class="server-details">
+            <div><dt>Adresse</dt><dd><code>chords-paced.tun.ply.gg</code></dd></div>
+            <div><dt>Port</dt><dd><code>19132</code></dd></div>
+          </dl>
+          <p>Speichern und beitreten.</p>
+        </div>
+        <figure class="guide-step-figure">
+          <img
+            src="{{ url_for('static', filename='Minecraft for Windows 23.12.2026 03_01_30.png') }}"
+            alt="Minecraft Bedrock: Serveradresse chords-paced.tun.ply.gg und Port 19132 eintragen"
+            loading="lazy"
+          />
+          <figcaption>Serverdaten</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="edition-guide" aria-labelledby="java-guide-title">
+    <div class="edition-heading">
+      <h2 id="java-guide-title">JAVA</h2>
+      <p>Minecraft Java Edition</p>
+    </div>
+    <ol class="java-steps">
+      <li><span class="guide-step-label">Schritt 1</span><p><strong>Mehrspieler</strong> öffnen.</p></li>
+      <li><span class="guide-step-label">Schritt 2</span><p><strong>Server hinzufügen</strong> wählen.</p></li>
+      <li>
+        <span class="guide-step-label">Schritt 3</span>
+        <p>Serveradresse: <code>mc.cubeblade.de</code></p>
+      </li>
+      <li><span class="guide-step-label">Schritt 4</span><p><strong>Fertig</strong> &gt; Server auswählen &gt; <strong>Server beitreten</strong>.</p></li>
+    </ol>
+  </section>
+</section>
+
+<section class="hub-wrap setup-section" aria-labelledby="client-modpacks-title">
+  <header class="setup-section-heading">
+    <h2 id="client-modpacks-title">JAVA-MODPACK</h2>
+    <p>Unsere Empfehlung für Minecraft Java.</p>
+  </header>
   <div class="setup-grid">
     <a
       class="setup-card"
-      href="https://cdn.modrinth.com/data/nJ2Rn3SV/versions/XhA2gbcw/FPS%20Modpack.mrpack"
+      href="{{ url_for('static', filename='Fabric 26.4 1.0.0.mrpack') }}"
+      download
     >
-      <span class="setup-tier">SCHWACHER PC</span>
-      <span class="setup-card-title">FPS Modpack</span>
-      <span class="setup-download">MRPACK HERUNTERLADEN</span>
-    </a>
-    <a
-      class="setup-card"
-      href="https://cdn.modrinth.com/data/MNW3LUwK/versions/HijVV96G/%2826.3%29%20Remarkably%20Optimized%201.15.71.mrpack"
-    >
-      <span class="setup-tier">MITTLERER PC</span>
-      <span class="setup-card-title">Remarkably Optimized</span>
-      <span class="setup-download">MRPACK HERUNTERLADEN</span>
-    </a>
-    <a
-      class="setup-card"
-      href="https://cdn.modrinth.com/data/ICQPO4fX/versions/v7dxXdWE/Fresh%20%26%20Smooth%2026.3%20%28new%20update%29%203.0.0.mrpack"
-    >
-      <span class="setup-tier">STARKER PC</span>
-      <span class="setup-card-title">Fresh &amp; Smooth</span>
+      <span class="setup-tier">EMPFEHLUNG</span>
+      <span class="setup-card-title">Fabric 26.4 · 1.0.0</span>
       <span class="setup-download">MRPACK HERUNTERLADEN</span>
     </a>
   </div>

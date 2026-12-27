@@ -26,7 +26,8 @@
         <option value="playtime" {% if sort == "playtime" %}selected{% endif %}>Meiste Spielzeit</option>
         <option value="kills" {% if sort == "kills" %}selected{% endif %}>Meiste Kills</option>
         <option value="deaths" {% if sort == "deaths" %}selected{% endif %}>Meiste Tode</option>
-        <option value="blocks" {% if sort == "blocks" %}selected{% endif %}>Meiste Blöcke</option>
+        <option value="blocks_placed" {% if sort == "blocks_placed" %}selected{% endif %}>Meiste gebaute Blöcke</option>
+        <option value="blocks_broken" {% if sort in ("blocks", "blocks_broken") %}selected{% endif %}>Meiste abgebaute Blöcke</option>
       </select>
     </label>
     <button class="pixel-button button-gold" type="submit">ANZEIGEN <span aria-hidden="true">→</span></button>
@@ -36,16 +37,17 @@
   <div class="table-frame">
     <table class="player-table">
       <thead>
-        <tr><th>RANG</th><th>SPIELER</th><th>SPIELZEIT</th><th>KILLS</th><th>TODE</th><th>BLÖCKE ABGEBAUT</th><th>ZULETZT GESEHEN</th></tr>
+        <tr><th>RANG</th><th>SPIELER</th><th>SPIELZEIT</th><th>KILLS</th><th>TODE</th><th>BLÖCKE GEBAUT</th><th>BLÖCKE ABGEBAUT</th><th>ZULETZT GESEHEN</th></tr>
       </thead>
       <tbody>
         {% for player in players %}
         <tr>
           <td class="table-rank">{{ "%02d"|format(loop.index) }}</td>
-          <td><a class="table-player" href="{{ url_for('player', username=player.username) }}"><span class="mini-avatar" aria-hidden="true">{{ player.username[:1]|upper }}</span>{{ player.username }}</a></td>
+          <td><a class="table-player" href="{{ url_for('player', username=player.username) }}"><span class="mini-avatar" aria-hidden="true"><span>{{ player.username[:1]|upper }}</span>{% if player.uuid %}<img class="avatar-image" src="{{ url_for('player_avatar', player_uuid=player.uuid) }}" alt="" loading="lazy" />{% endif %}</span>{{ player.username }}</a></td>
           <td>{{ player.playtime_seconds // 3600 }} h {{ "%02d"|format((player.playtime_seconds % 3600) // 60) }} min</td>
           <td>{{ "{:,}".format(player.kills) }}</td>
           <td>{{ "{:,}".format(player.deaths) }}</td>
+          <td>{{ "{:,}".format(player.blocks_placed) }}</td>
           <td>{{ "{:,}".format(player.blocks_broken) }}</td>
           <td>{% if player.last_seen %}{{ player.last_seen.strftime("%d.%m.%Y") }}{% else %}<span class="table-muted">Keine Angabe</span>{% endif %}</td>
         </tr>

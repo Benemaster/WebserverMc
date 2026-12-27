@@ -2,7 +2,13 @@
 %} {% block content %}
 <section class="hub-hero">
   <div class="hero-grid-pattern" aria-hidden="true"></div>
-  <div class="hub-wrap hero-inner">
+  <div class="hub-wrap hero-inner" data-spawn-explorer>
+    <canvas
+      class="spawn-reveal"
+      data-spawn-reveal
+      data-map-src="{{ url_for('static', filename='2026-12-24_13.27.56_x-2048_z-1536.png') }}"
+      aria-hidden="true"
+    ></canvas>
     <div class="hero-copy">
       <p class="pixel-eyebrow">DAS Fünfte JAHR</p>
       <h1>2026.<br /><span>DAS Fünfte</span><br />JAHR.</h1>
@@ -12,6 +18,7 @@
       <a class="pixel-button button-lava" href="{{ url_for('players') }}">
         SPIELER ANSEHEN <span aria-hidden="true">→</span>
       </a>
+      <p class="spawn-hint" aria-hidden="true"><span>+</span> <span class="spawn-hint-pointer">BEWEGE DIE MAUS</span><span class="spawn-hint-touch">BERÜHRE DIE KARTE</span> · ENTDECKE DEN SPAWN</p>
     </div>
     <div class="hero-side" aria-hidden="true">
       <span class="floating-block block-one"></span>
@@ -209,9 +216,17 @@
       {% for player in dashboard.leaderboard %}
       <li class="leader-row">
         <span class="rank-number">{{ "%02d"|format(loop.index) }}</span>
-        <span class="player-avatar" aria-hidden="true"
-          >{{ player.username[:1]|upper }}</span
-        >
+        <span class="player-avatar" aria-hidden="true">
+          <span>{{ player.username[:1]|upper }}</span>
+          {% if player.uuid %}
+          <img
+            class="avatar-image"
+            src="{{ url_for('player_avatar', player_uuid=player.uuid) }}"
+            alt=""
+            loading="lazy"
+          />
+          {% endif %}
+        </span>
         <a
           class="leader-name"
           href="{{ url_for('player', username=player.username) }}"

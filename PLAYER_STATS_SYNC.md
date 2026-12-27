@@ -1,7 +1,7 @@
 # Minecraft player-stat synchronization
 
 The website accepts player snapshots from the statistics plugin installed on
-the Purpur server. The game server and website can be in different folders and
+the Paper server. The game server and website can be in different folders and
 on different machines; the plugin sends HTTPS requests to the website and does
 not need the website's or server's filesystem path.
 
@@ -20,9 +20,18 @@ py -c "import secrets; print(secrets.token_urlsafe(32))"
 ```
 
 Keep the token private. Configure the same value in the existing server
-statistics plugin's authentication setting. If a token has been exposed, rotate
-it in both places and restart the website and Minecraft server. Do not reuse
-the RCON password or any other website credential as this token.
+`MCWebIterface` plugin at `plugins/MCWebIterface/config.yml`:
+
+```yaml
+stats-sync:
+  endpoint: https://hub.cubeblade.de/api/minecraft/stats
+  token: replace-with-the-same-random-api-token
+  interval-seconds: 300
+```
+
+The plugin token must contain at least 32 characters. If a token has been
+exposed, rotate it in both places and restart the website and Minecraft server.
+Do not reuse the RCON password or any other website credential as this token.
 
 ## Plugin destination and payload
 
@@ -56,7 +65,7 @@ body must have this shape; send between 1 and 100 player records per request:
 limited to 64 KiB. The endpoint upserts records by UUID, accepts player renames,
 and ignores older snapshots so delayed requests cannot overwrite newer stats.
 
-The Purpur server can remain in its own directory. Keep the existing plugin in
+The Paper server can remain in its own directory. Keep `MCWebIterface` in
 that server's `plugins` folder and point its HTTP destination at the URL above;
 do not configure `MC_SERVER_DIR`, Java, RCON, or a console agent in the website.
 
@@ -78,5 +87,14 @@ problems:
   content type do not match the API contract.
 - `409`: a username is already attached to a different UUID; correct the
   conflicting player identity before retrying.
+
+## Player avatars
+
+The website fetches avatar PNGs by UUID from `crafatar.com`, or from
+`mc-heads.net` if the first provider fails. It validates each image and stores
+it under `instance/player-avatars`; browsers only load the local cached copy.
+Keep that directory writable by the website service account. If both providers
+are unavailable, the player's initial is shown and the website waits 60 seconds
+before retrying that avatar.
 
 Never put the bearer token in a URL, source file, screenshot, or log output.

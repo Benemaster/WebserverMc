@@ -1,6 +1,9 @@
 import os
+import tempfile
 import unittest
-from unittest.mock import patch
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from unittest.mock import MagicMock, patch
 
 from src import main
 
@@ -71,7 +74,118 @@ class MinecraftStatsIngestionTests(unittest.TestCase):
         self.assertIn(b"SyncUser", directory.data)
         self.assertEqual(profile.status_code, 200)
         self.assertIn("BLÖCKE ABGEBAUT".encode("utf-8"), profile.data)
+        self.assertIn("BLÖCKE GEBAUT".encode("utf-8"), profile.data)
         self.assertIn(b">30<", profile.data)
+        self.assertIn(b">20<", profile.data)
+
+        hub = self.client.get("https://hub.cubeblade.de/")
+        self.assertNotIn("BLÖCKE GEBAUT".encode("utf-8"), hub.data)
+        self.assertNotIn("BLÖCKE ABGEBAUT".encode("utf-8"), hub.data)
+
+    def test_player_avatar_is_fetched_once_and_cached_server_side(self):
+        png = b"\x89PNG\r\n\x1a\n" + b"avatar-data"
+        response = MagicMock()
+        response.headers.get_content_type.return_value = "image/png"
+        response.read.return_value = png
+        context = MagicMock()
+        context.__enter__.return_value = response
+
+        with tempfile.TemporaryDirectory() as avatar_directory:
+            avatar_path = Path(avatar_directory)
+            with (
+                patch.object(main, "PLAYER_AVATAR_PATH", avatar_path),
+                patch.object(main, "urlopen", return_value=context) as mocked_urlopen,
+            ):
+                first = self.client.get(f"/player-avatars/{self.player_uuid}.png")
+                second = self.client.get(f"/player-avatars/{self.player_uuid}.png")
+                try:
+                    self.assertEqual(first.status_code, 200)
+                    self.assertEqual(first.data, png)
+                    self.assertEqual(second.status_code, 200)
+                    self.assertEqual(
+                        (avatar_path / f"{self.player_uuid}.png").read_bytes(), png
+                    )
+                    mocked_urlopen.assert_called_once()
+                finally:
+                    first.close()
+                    second.close()
+
+    def test_player_avatar_uses_alternative_when_primary_fails(self):
+        png = b"\x89PNG\r\n\x1a\n" + b"avatar-data"
+        response = MagicMock()
+        response.headers.get_content_type.return_value = "image/png"
+        response.read.return_value = png
+        context = MagicMock()
+        context.__enter__.return_value = response
+        failure = HTTPError("https://example.test", 500, "Internal Server Error", {}, None)
+
+        with tempfile.TemporaryDirectory() as avatar_directory:
+            with (
+                patch.object(main, "PLAYER_AVATAR_PATH", Path(avatar_directory)),
+                patch.object(main, "urlopen", side_effect=[failure, context]) as mocked_urlopen,
+            ):
+                result = self.client.get(f"/player-avatars/{self.player_uuid}.png")
+                try:
+                    self.assertEqual(result.status_code, 200)
+                    self.assertEqual(result.data, png)
+                    self.assertIn("mc-heads.net", mocked_urlopen.call_args_list[1].args[0].full_url)
+                finally:
+                    result.close()
+                    failure.close()
+
+    def test_failed_avatar_fetch_is_retried_after_cooldown(self):
+        png = b"\x89PNG\r\n\x1a\n" + b"avatar-data"
+        response = MagicMock()
+        response.headers.get_content_type.return_value = "image/png"
+        response.read.return_value = png
+        context = MagicMock()
+        context.__enter__.return_value = response
+        failure = URLError("unavailable")
+        with tempfile.TemporaryDirectory() as avatar_directory:
+            with (
+                patch.object(main, "PLAYER_AVATAR_PATH", Path(avatar_directory)),
+                patch.object(main, "_avatar_failures", {}),
+                patch.object(main, "monotonic", side_effect=[100, 110, 111, 171]),
+                patch.object(main, "urlopen", side_effect=[failure, failure, context]) as mocked_urlopen,
+            ):
+                first = self.client.get(f"/player-avatars/{self.player_uuid}.png")
+                second = self.client.get(f"/player-avatars/{self.player_uuid}.png")
+                self.assertEqual(first.status_code, 503)
+                self.assertEqual(second.status_code, 503)
+                self.assertEqual(mocked_urlopen.call_count, 2)
+
+                third = self.client.get(f"/player-avatars/{self.player_uuid}.png")
+                try:
+                    self.assertEqual(third.status_code, 200)
+                    self.assertEqual(third.data, png)
+                    self.assertEqual(mocked_urlopen.call_count, 3)
+                finally:
+                    third.close()
+
+    def test_invalid_avatar_data_uses_alternative(self):
+        png = b"\x89PNG\r\n\x1a\n" + b"avatar-data"
+        invalid_response = MagicMock()
+        invalid_response.headers.get_content_type.return_value = "image/png"
+        invalid_response.read.return_value = b"not a PNG"
+        valid_response = MagicMock()
+        valid_response.headers.get_content_type.return_value = "image/png"
+        valid_response.read.return_value = png
+        invalid_context = MagicMock()
+        invalid_context.__enter__.return_value = invalid_response
+        valid_context = MagicMock()
+        valid_context.__enter__.return_value = valid_response
+
+        with tempfile.TemporaryDirectory() as avatar_directory:
+            with (
+                patch.object(main, "PLAYER_AVATAR_PATH", Path(avatar_directory)),
+                patch.object(main, "urlopen", side_effect=[invalid_context, valid_context]),
+            ):
+                result = self.client.get(f"/player-avatars/{self.player_uuid}.png")
+                try:
+                    self.assertEqual(result.status_code, 200)
+                    self.assertEqual(result.data, png)
+                finally:
+                    result.close()
 
     def test_unauthorized_batch_is_rejected(self):
         response = self.post_stats(

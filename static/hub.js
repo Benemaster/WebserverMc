@@ -2,6 +2,121 @@ document.querySelectorAll(".sort-field select").forEach((select) => {
   select.addEventListener("change", () => select.form.requestSubmit());
 });
 
+document.querySelectorAll(".avatar-image").forEach((image) => {
+  image.addEventListener("error", () => image.remove(), { once: true });
+});
+
+const spawnExplorer = document.querySelector("[data-spawn-explorer]");
+const spawnCanvas = document.querySelector("[data-spawn-reveal]");
+
+if (spawnExplorer && spawnCanvas) {
+  const context = spawnCanvas.getContext("2d");
+  const map = new Image();
+  const tiles = new Map();
+  const tileSize = 22;
+  const lifetime = 1800;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let frame = null;
+
+  function drawSpawn(now) {
+    frame = null;
+    context.clearRect(0, 0, spawnCanvas.width, spawnCanvas.height);
+    if (!map.complete || !map.naturalWidth) return;
+
+    const scale = Math.max(spawnCanvas.width / map.width, spawnCanvas.height / map.height);
+    const width = map.width * scale;
+    const height = map.height * scale;
+    const imageX = (spawnCanvas.width - width) / 2;
+    const imageY = (spawnCanvas.height - height) / 2;
+
+    for (const [key, tile] of tiles) {
+      const remaining = tile.expires - now;
+      if (remaining <= 0) {
+        tiles.delete(key);
+        continue;
+      }
+      context.globalAlpha = Math.min(1, remaining / 650) * tile.opacity;
+      context.save();
+      context.beginPath();
+      context.rect(tile.x * tileSize, tile.y * tileSize, tileSize - 2, tileSize - 2);
+      context.clip();
+      context.drawImage(map, imageX, imageY, width, height);
+      context.restore();
+    }
+    context.globalAlpha = 1;
+    if (tiles.size && !reducedMotion.matches) frame = requestAnimationFrame(drawSpawn);
+  }
+
+  function resizeSpawnCanvas() {
+    const bounds = spawnExplorer.getBoundingClientRect();
+    spawnCanvas.width = Math.ceil(bounds.width);
+    spawnCanvas.height = Math.ceil(bounds.height);
+    tiles.clear();
+  }
+
+  function revealSpawn(event) {
+    if (!context || !map.complete || !map.naturalWidth) return;
+    const bounds = spawnExplorer.getBoundingClientRect();
+    const centerX = Math.floor((event.clientX - bounds.left) / tileSize);
+    const centerY = Math.floor((event.clientY - bounds.top) / tileSize);
+    const now = performance.now();
+    if (reducedMotion.matches) tiles.clear();
+
+    for (let y = -4; y <= 4; y++) {
+      for (let x = -4; x <= 4; x++) {
+        const distance = Math.abs(x) + Math.abs(y);
+        const grain = Math.abs((centerX + x) * 17 + (centerY + y) * 31) % 5;
+        if (distance > 5 || (distance > 2 && grain < 2)) continue;
+        const tileX = centerX + x;
+        const tileY = centerY + y;
+        tiles.set(`${tileX},${tileY}`, {
+          x: tileX,
+          y: tileY,
+          expires: now + lifetime - grain * 90,
+          opacity: distance < 3 ? 1 : .55 + grain * .1,
+        });
+      }
+    }
+    if (frame === null) frame = requestAnimationFrame(drawSpawn);
+  }
+
+  function concealSpawn() {
+    if (reducedMotion.matches) {
+      tiles.clear();
+      context.clearRect(0, 0, spawnCanvas.width, spawnCanvas.height);
+      return;
+    }
+    const expires = performance.now() + 400;
+    tiles.forEach((tile) => { tile.expires = Math.min(tile.expires, expires); });
+  }
+
+  if (context) {
+    resizeSpawnCanvas();
+    window.addEventListener("resize", resizeSpawnCanvas);
+    spawnExplorer.addEventListener("pointerenter", revealSpawn);
+    spawnExplorer.addEventListener("pointermove", revealSpawn);
+    spawnExplorer.addEventListener("pointerdown", revealSpawn);
+    spawnExplorer.addEventListener("pointerleave", concealSpawn);
+    spawnExplorer.addEventListener("pointercancel", concealSpawn);
+    spawnExplorer.addEventListener("pointerup", (event) => {
+      if (event.pointerType === "touch") concealSpawn();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        tiles.clear();
+        context.clearRect(0, 0, spawnCanvas.width, spawnCanvas.height);
+      }
+    });
+    map.addEventListener("error", () => {
+      console.error("Die Spawn-Karte konnte nicht geladen werden.");
+    });
+    map.addEventListener("load", () => {
+      spawnExplorer.classList.add("spawn-ready");
+    });
+    map.src = spawnCanvas.dataset.mapSrc;
+  }
+}
+
 const countdown = document.querySelector("[data-countdown]");
 const countdownWrap = document.querySelector(".countdown-wrap");
 const timelineHoverArea = document.querySelector(".hub-hero") || countdownWrap;

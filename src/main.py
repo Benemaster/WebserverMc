@@ -1,8 +1,13 @@
 import json
 import os
 import secrets
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+from threading import Lock
+from time import monotonic
+from urllib.error import URLError
+from urllib.request import Request, urlopen
 from uuid import UUID
 
 from dotenv import load_dotenv
@@ -17,8 +22,18 @@ INSTANCE_PATH = PROJECT_ROOT / "instance"
 MAP_DOWNLOAD_PATH = PROJECT_ROOT / "data"
 load_dotenv(PROJECT_ROOT / ".env")
 INSTANCE_PATH.mkdir(parents=True, exist_ok=True)
+PLAYER_AVATAR_PATH = INSTANCE_PATH / "player-avatars"
 MAX_MINECRAFT_STATS_BODY_BYTES = 64 * 1024
 MAX_MINECRAFT_STATS_BATCH_SIZE = 100
+MAX_PLAYER_AVATAR_BYTES = 256 * 1024
+PLAYER_AVATAR_URLS = (
+    "https://crafatar.com/avatars/{uuid}?size=64&overlay=true",
+    "https://mc-heads.net/avatar/{uuid}/64",
+)
+PLAYER_AVATAR_RETRY_SECONDS = 60
+_avatar_failures = {}
+_avatar_failures_lock = Lock()
+_avatar_fetch_locks = tuple(Lock() for _ in range(64))
 
 app = Flask(
     __name__,
@@ -142,6 +157,8 @@ def players():
         "playtime": Player.playtime_seconds,
         "kills": Player.kills,
         "deaths": Player.deaths,
+        "blocks_placed": Player.blocks_placed,
+        "blocks_broken": Player.blocks_broken,
         "blocks": Player.blocks_broken,
     }
     if sort not in sort_columns:
@@ -169,6 +186,97 @@ def player(username):
         + 1
     )
     return render_template("hub_player.html", player=player_data, rank=rank)
+
+
+def fetch_player_avatar(player_uuid):
+    parsed_uuid = UUID(player_uuid)
+    normalized_uuid = str(parsed_uuid)
+    avatar_path = PLAYER_AVATAR_PATH / f"{normalized_uuid}.png"
+    if avatar_path.is_file():
+        return avatar_path
+
+    with _avatar_fetch_locks[parsed_uuid.int % len(_avatar_fetch_locks)]:
+        if avatar_path.is_file():
+            return avatar_path
+        now = monotonic()
+        with _avatar_failures_lock:
+            if _avatar_failures.get(normalized_uuid, 0) > now:
+                return None
+
+        for avatar_url in PLAYER_AVATAR_URLS:
+            avatar_request = Request(
+                avatar_url.format(uuid=parsed_uuid.hex),
+                headers={"User-Agent": "CubeBlade-Website/1.0"},
+            )
+            try:
+                with urlopen(avatar_request, timeout=5) as response:
+                    content_type = response.headers.get_content_type()
+                    avatar_data = response.read(MAX_PLAYER_AVATAR_BYTES + 1)
+            except (OSError, URLError, TimeoutError) as error:
+                app.logger.warning(
+                    "Could not fetch Minecraft avatar %s from %s: %s",
+                    normalized_uuid, avatar_request.host, error,
+                )
+                continue
+
+            if (
+                content_type != "image/png"
+                or len(avatar_data) > MAX_PLAYER_AVATAR_BYTES
+                or not avatar_data.startswith(b"\x89PNG\r\n\x1a\n")
+            ):
+                app.logger.warning(
+                    "Minecraft avatar %s from %s returned invalid image data.",
+                    normalized_uuid, avatar_request.host,
+                )
+                continue
+            break
+        else:
+            now = monotonic()
+            with _avatar_failures_lock:
+                expired = [key for key, expiry in _avatar_failures.items() if expiry <= now]
+                for key in expired:
+                    del _avatar_failures[key]
+                if len(_avatar_failures) >= 1024:
+                    del _avatar_failures[next(iter(_avatar_failures))]
+                _avatar_failures[normalized_uuid] = now + PLAYER_AVATAR_RETRY_SECONDS
+            return None
+
+        PLAYER_AVATAR_PATH.mkdir(parents=True, exist_ok=True)
+        temporary_path = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                dir=PLAYER_AVATAR_PATH, prefix=f".{normalized_uuid}-", delete=False
+            ) as temporary_file:
+                temporary_file.write(avatar_data)
+                temporary_path = Path(temporary_file.name)
+            temporary_path.replace(avatar_path)
+        finally:
+            if temporary_path is not None:
+                temporary_path.unlink(missing_ok=True)
+        with _avatar_failures_lock:
+            _avatar_failures.pop(normalized_uuid, None)
+        return avatar_path
+
+
+@app.route("/player-avatars/<string:player_uuid>.png")
+def player_avatar(player_uuid):
+    try:
+        avatar_path = fetch_player_avatar(player_uuid)
+    except ValueError:
+        abort(404)
+    if avatar_path is None:
+        return "", 503, {
+            "Retry-After": str(PLAYER_AVATAR_RETRY_SECONDS),
+            "Cache-Control": "no-store",
+        }
+    response = send_from_directory(
+        PLAYER_AVATAR_PATH,
+        avatar_path.name,
+        mimetype="image/png",
+        max_age=7 * 24 * 60 * 60,
+    )
+    response.headers["Content-Security-Policy"] = "default-src 'none'; sandbox"
+    return response
 
 
 @app.route("/api/minecraft/stats", methods=["POST"])
@@ -254,7 +362,7 @@ def ingest_minecraft_stats():
             parsed_last_seen = datetime.fromisoformat(
                 last_seen_value.replace("Z", "+00:00")
             )
-        except ValueError:
+        except (ValueError, OverflowError):
             return jsonify({"error": "Player UUID or timestamp is invalid."}), 400
         if parsed_last_seen.utcoffset() is None:
             return jsonify({"error": "last_seen must include a timezone."}), 400

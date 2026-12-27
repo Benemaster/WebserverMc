@@ -4,7 +4,12 @@
 <section class="subpage-hero profile-hero">
   <div class="hub-wrap profile-hero-inner">
     <div class="profile-heading">
-      <span class="profile-avatar" aria-hidden="true">{{ player.username[:1]|upper }}</span>
+      <span class="profile-avatar" aria-hidden="true">
+        <span>{{ player.username[:1]|upper }}</span>
+        {% if player.uuid %}
+        <img class="avatar-image" src="{{ url_for('player_avatar', player_uuid=player.uuid) }}" alt="" />
+        {% endif %}
+      </span>
       <div>
         <h1>{{ player.username }}</h1>
         <p>RANG {{ rank }}</p>
