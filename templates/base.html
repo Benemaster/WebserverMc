@@ -15,7 +15,6 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='styles.css') }}"
     />
-    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -26,10 +25,8 @@
       <nav class="navigation memorial-navigation" aria-label="Hauptnavigation">
         <a href="{{ url_for('index') }}#geschichte">Die Erinnerung</a>
         <a href="{{ url_for('index') }}#vermaechtnis">Vermächtnis</a>
+        <a href="{{ url_for('hub') }}">Spielerstatistik</a>
       </nav>
-      <a class="navigation-admin" href="{{ url_for('admin') }}"
-        >Serverbereich <span aria-hidden="true">↗</span></a
-      >
     </header>
     <main
       class="page-shell{% if request.endpoint == 'index' %} memorial-shell{% endif %}"

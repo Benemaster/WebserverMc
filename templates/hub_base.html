@@ -3,29 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="theme-color"
-      content="{% if request.endpoint in ['admin', 'admin_login', 'stats'] %}#f4f6f4{% else %}#fff6e0{% endif %}"
-    />
+    <meta name="theme-color" content="#fff6e0" />
     <meta
       name="description"
       content="Spieler-Statistiken, Ranglisten und Profile aus dem Minecraft-Serverprojekt."
     />
     <title>{% block title %}Spieler-Hub{% endblock %} · Minecraft Server</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='hub.css') }}" />
-    {% if request.endpoint in ["admin", "admin_login", "stats"] %}
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='admin.css') }}"
-    />
-    {% endif %}
     <script src="{{ url_for('static', filename='hub.js') }}" defer></script>
-    {% if request.endpoint in ["admin", "stats"] %}
-    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
-    {% endif %}
-    {% if request.endpoint == "admin" %}
-    <script src="{{ url_for('static', filename='admin.js') }}" defer></script>
-    {% endif %}
   </head>
   <body>
     <header class="hub-header">
@@ -39,20 +24,6 @@
         <a href="{{ url_for('hub') }}#welten">Map-Archiv</a>
         <a href="{{ url_for('setup') }}">Client-Setup</a>
       </nav>
-      {% if session.get("admin_authenticated") %}
-      <form
-        class="admin-session"
-        action="{{ url_for('admin_logout') }}"
-        method="post"
-      >
-        <input
-          type="hidden"
-          name="csrf_token"
-          value="{{ session.get('csrf_token', '') }}"
-        />
-        <button type="submit">Abmelden</button>
-      </form>
-      {% endif %}
     </header>
     <main>{% block content %}{% endblock %}</main>
     <footer class="hub-footer">

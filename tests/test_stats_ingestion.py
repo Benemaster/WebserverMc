@@ -65,6 +65,14 @@ class MinecraftStatsIngestionTests(unittest.TestCase):
             self.assertEqual(player.playtime_seconds, 3600)
             self.assertEqual(player.blocks_broken, 30)
 
+        directory = self.client.get("https://hub.cubeblade.de/players")
+        profile = self.client.get("https://hub.cubeblade.de/players/SyncUser")
+        self.assertEqual(directory.status_code, 200)
+        self.assertIn(b"SyncUser", directory.data)
+        self.assertEqual(profile.status_code, 200)
+        self.assertIn("BLÖCKE ABGEBAUT".encode("utf-8"), profile.data)
+        self.assertIn(b">30<", profile.data)
+
     def test_unauthorized_batch_is_rejected(self):
         response = self.post_stats(
             self.player_payload(),

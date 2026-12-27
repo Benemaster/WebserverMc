@@ -19,7 +19,7 @@
     {% endfor %}</tbody>
   </table></div>
   {% else %}
-  <div class="empty-state"><span class="empty-icon">+</span><h3>Your player list is waiting</h3><p>No player data has been added yet. Choose a server data source from the admin dashboard to get started.</p><a class="button button-secondary" href="{{ url_for('admin') }}">Open admin dashboard</a></div>
+  <div class="empty-state"><span class="empty-icon">+</span><h3>Your player list is waiting</h3><p>No player data has been received yet. Player profiles will appear when the server statistics plugin syncs with this website.</p></div>
   {% endif %}
 </section>
 {% endblock %}

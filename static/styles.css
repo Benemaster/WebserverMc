@@ -150,18 +150,7 @@ body {
 .brand-accent { color: var(--accent); }
 .memorial-navigation { margin-left: auto; }
 .memorial-navigation a { color: #b7ad9e; font-size: 12px; }
-.memorial-navigation a:hover, .navigation-admin:hover { color: #f2d4a2; }
-.navigation-admin {
-  border: 1px solid rgba(232, 186, 114, .24);
-  border-radius: 3px;
-  color: #d3c4ae;
-  font-size: 11px;
-  letter-spacing: .04em;
-  padding: 8px 11px;
-  transition: color .2s ease, border-color .2s ease;
-  white-space: nowrap;
-}
-.navigation-admin span { color: var(--accent); margin-left: 5px; }
+.memorial-navigation a:hover { color: #f2d4a2; }
 .page-shell.memorial-shell { max-width: 1440px; padding: 0 44px 35px; }
 .memorial-page { overflow: hidden; }
 .memorial-hero {
@@ -382,7 +371,6 @@ body {
 @media (max-width: 850px) {
   .topbar { gap: 1rem; }
   .memorial-navigation { gap: 1rem; }
-  .navigation-admin { display: none; }
   .memory-section { grid-template-columns: 1fr 1.5fr; }
   .memory-section > .section-marker { grid-column: 1 / -1; }
   .memory-aside { margin-top: 15px; }

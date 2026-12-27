@@ -57,7 +57,7 @@
   <div class="empty-board directory-empty">
     <span class="empty-board-icon" aria-hidden="true">?</span>
     <h3>{% if search %}Kein Treffer für „{{ search }}“{% else %}Noch ist die Liste leer.{% endif %}</h3>
-    <p>{% if search %}Versuche einen anderen Spielernamen.{% else %}Spielerprofile erscheinen hier, sobald Daten importiert wurden.{% endif %}</p>
+    <p>{% if search %}Versuche einen anderen Spielernamen.{% else %}Spielerprofile erscheinen hier, sobald das Server-Plugin seine Daten an die Website synchronisiert.{% endif %}</p>
     {% if search %}<a class="pixel-button button-paper" href="{{ url_for('players') }}">ALLE SPIELER ANZEIGEN</a>{% endif %}
   </div>
   {% endif %}
